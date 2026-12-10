@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lungenfunktion befunden</title>
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f2f7">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lungenfunktion">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+
+<style>
+:root{
+  --bg:#f2f2f7; --card:#ffffff; --card2:#f7f7fa; --txt:#1c1c1e; --sub:#6c6c70; --line:rgba(60,60,67,.18);
+  --blue:#0a84ff; --green:#30b158; --orange:#ff9500; --red:#ff3b30; --purple:#8e5cf7; --teal:#30b0c7;
+  --bar:rgba(242,242,247,.78); --shadow:0 1px 2px rgba(0,0,0,.06),0 6px 18px rgba(0,0,0,.05);
+  --r:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#000;--card:#1c1c1e;--card2:#2c2c2e;--txt:#f2f2f7;--sub:#a1a1a6;--line:rgba(84,84,88,.6);--bar:rgba(18,18,20,.78);--shadow:none}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit}
+.top{position:fixed;top:0;left:0;right:0;z-index:20;padding:calc(env(safe-area-inset-top) + 6px) 14px 8px;background:var(--bar);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-bottom:.5px solid var(--line)}
+.toprow{display:flex;align-items:center;gap:8px}
+.chap{flex:1;min-width:0;font-size:13px;font-weight:600;color:var(--sub);text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{border:0;background:var(--card2);border-radius:999px;height:34px;min-width:34px;padding:0 12px;font-size:14px;font-weight:600;cursor:pointer}
+.ib:active{transform:scale(.96)}
+.prog{height:3px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--blue);transition:width .25s ease-out}
+.deck{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top) + 62px);bottom:calc(env(safe-area-inset-bottom) + 64px);display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 16px 40px}
+.inner{max-width:720px;margin:0 auto}
+.bottom{position:fixed;bottom:0;left:0;right:0;z-index:20;padding:8px 14px calc(env(safe-area-inset-bottom) + 8px);display:flex;gap:10px;background:var(--bar);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-top:.5px solid var(--line)}
+.nav{flex:1;height:46px;border:0;border-radius:13px;font-weight:600;font-size:16px;cursor:pointer;background:var(--card2)}
+.nav.pri{background:var(--blue);color:#fff}
+.nav:active{transform:scale(.98)}
+.nav:disabled{opacity:.35}
+h1{font-size:30px;line-height:1.1;letter-spacing:-.02em;margin:6px 0 10px}
+h2{font-size:24px;line-height:1.15;letter-spacing:-.015em;margin:4px 0 12px}
+h3{font-size:18px;margin:18px 0 6px}
+p{margin:8px 0}
+.card{background:var(--card);border-radius:var(--r);padding:14px 15px;margin:12px 0;box-shadow:var(--shadow)}
+.lead{font-size:18px;color:var(--sub)}
+.src{display:inline-block;font-size:12px;font-weight:600;color:var(--blue);background:rgba(10,132,255,.1);border-radius:6px;padding:1px 6px;margin:0 2px;white-space:nowrap;vertical-align:1px}
+.src.s2k{color:var(--purple);background:rgba(142,92,247,.12)}
+.src.h{color:var(--teal);background:rgba(48,176,199,.13)}
+.src.m{color:var(--orange);background:rgba(255,149,0,.13)}
+.why{border-left:4px solid var(--green);background:rgba(48,177,88,.09);border-radius:12px;padding:10px 12px;margin:12px 0}
+.why b:first-child{color:var(--green)}
+.pit{border-left:4px solid var(--orange);background:rgba(255,149,0,.1);border-radius:12px;padding:10px 12px;margin:12px 0}
+.pit b:first-child{color:var(--orange)}
+.say{border-left:4px solid var(--blue);background:rgba(10,132,255,.08);border-radius:12px;padding:10px 12px;margin:12px 0}
+.diff{border-left:4px solid var(--purple);background:rgba(142,92,247,.09);border-radius:12px;padding:10px 12px;margin:12px 0}
+blockquote{margin:10px 0;padding:8px 12px;border-left:3px solid var(--sub);color:var(--txt);font-style:italic;background:var(--card2);border-radius:8px}
+ul,ol{padding-left:20px;margin:6px 0}
+li{margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+th,td{border-bottom:.5px solid var(--line);padding:6px 5px;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--sub);font-size:12.5px;text-transform:uppercase;letter-spacing:.02em}
+.tw{overflow-x:auto}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.seg button{border:0;background:var(--card2);border-radius:999px;padding:7px 12px;font-size:14px;font-weight:600;cursor:pointer}
+.seg button.on{background:var(--blue);color:#fff}
+.ctl{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:14px}
+.ctl label{min-width:118px;color:var(--sub)}
+.ctl output{min-width:62px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+input[type=range]{flex:1;accent-color:var(--blue);height:32px}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:-apple-system,system-ui,sans-serif}
+.ax{stroke:var(--sub);stroke-width:1.2}
+.out{font-size:14.5px;background:var(--card2);border-radius:12px;padding:10px 12px;margin-top:8px}
+.pill{display:inline-block;border-radius:999px;padding:2px 9px;font-size:13px;font-weight:700}
+.ok{background:rgba(48,177,88,.15);color:var(--green)}
+.warn{background:rgba(255,149,0,.16);color:var(--orange)}
+.bad{background:rgba(255,59,48,.14);color:var(--red)}
+.ab{border:0;background:none;padding:0;color:var(--blue);text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer;font:inherit}
+.reveal{border:0;width:100%;text-align:left;background:var(--card2);border-radius:12px;padding:11px 12px;margin:8px 0;font-weight:600;cursor:pointer}
+.reveal::before{content:"▸ ";color:var(--blue)}
+.hid{display:none}
+.step{margin:8px 0}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.b{border:0;border-radius:12px;padding:10px 14px;font-weight:600;cursor:pointer;background:var(--card2)}
+.b.blue{background:var(--blue);color:#fff}.b.green{background:var(--green);color:#fff}.b.orange{background:var(--orange);color:#fff}.b.red{background:var(--red);color:#fff}
+.b:active{transform:scale(.97)}
+.toc a{display:block;padding:11px 4px;border-bottom:.5px solid var(--line);color:var(--txt);text-decoration:none}
+.sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.35);display:none}
+.sheet.on{display:block}
+.sheet .panel{position:absolute;left:0;right:0;bottom:0;max-height:82vh;overflow:auto;background:var(--bg);border-radius:18px 18px 0 0;padding:14px 16px calc(env(safe-area-inset-bottom) + 20px)}
+.pop{position:fixed;z-index:60;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 78px);background:var(--card);box-shadow:0 10px 30px rgba(0,0,0,.25);border-radius:16px;padding:12px 14px;display:none;font-size:15px}
+.pop.on{display:block}
+.swc{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:20px 18px;min-height:190px;touch-action:pan-y;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.swc .q{font-size:19px;font-weight:600}
+.gl dt{font-weight:700;margin-top:10px}
+.gl dd{margin:2px 0 6px 0;color:var(--txt);font-size:15px}
+input[type=search],input[type=number]{width:100%;font:inherit;border:0;border-radius:12px;padding:10px 12px;background:var(--card);color:var(--txt);box-shadow:var(--shadow)}
+input[type=number]{width:96px;padding:8px 10px}
+.kv{display:grid;grid-template-columns:1fr auto auto;gap:2px 12px;font-size:14px}
+.kv div:nth-child(3n+2),.kv div:nth-child(3n){text-align:right;font-variant-numeric:tabular-nums}
+.small{font-size:13.5px;color:var(--sub)}
+.tag{font-size:12px;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:.04em}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="toprow">
+    <button class="ib" id="btnToc" aria-label="Inhalt">☰</button>
+    <div class="chap" id="chap">Lungenfunktion</div>
+    <button class="ib" id="btnSpeak" aria-label="Vorlesen">🔊</button>
+    <button class="ib" id="btnGlos" aria-label="Glossar">A–Z</button>
+  </div>
+  <div class="prog"><i id="progbar"></i></div>
+</div>
+<main class="deck" id="deck"></main>
+<div class="bottom">
+  <button class="nav" id="prev">Zurück</button>
+  <button class="nav pri" id="next">Weiter</button>
+</div>
+<div class="sheet" id="tocSheet"><div class="panel"><h2>Inhalt</h2><div class="toc" id="toc"></div></div></div>
+<div class="pop" id="pop"></div>
+
+<script>
+"use strict";
+const C=(p)=>`<span class="src">Criée 2024 · S. ${p}</span>`;
+const S=(p)=>`<span class="src s2k">S2k COPD 2026 · PDF-S. ${p}</span>`;
+const H=(p)=>`<span class="src h">Herold 2018 · S. ${p}</span>`;
+const M=()=>`<span class="src m">Lehrmodell</span>`;
+const merk=(t)=>`<div class="why"><b>Merksatz:</b> ${t}</div>`;
+const phys=(t)=>`<div class="say"><b>Die Physik dahinter:</b> ${t}</div>`;
+const pit=(t)=>`<div class="pit"><b>Achtung:</b> ${t}</div>`;
+const dif=(t)=>`<div class="diff"><b>Quellen unterscheiden sich:</b> ${t}</div>`;
+const rv=(label,body)=>`<button class="reveal" onclick="this.nextElementSibling.classList.toggle('hid')">${label}</button><div class="hid">${body}</div>`;
+const SL=[];const add=(ch,title,html,init)=>SL.push({ch,title,html,init});
+const $=id=>document.getElementById(id);
+const ns="http://www.w3.org/2000/svg";
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const fmt=(x,d=1)=>x.toFixed(d).replace(".",",");
+function mk(s,t,a,txt){const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;s.appendChild(e);return e}
+
+/* ================= START ================= */
+add("Start","Lungenfunktion befunden",`
+<p class="tag">Für Studierende und Berufseinsteiger</p>
+<h1>Lungenfunktion befunden</h1>
+<p class="lead">Wie eine Fluss-Volumen-Kurve und eine Atemschleife entstehen, was der z-Score bedeutet und wie man daraus einen Befund bei COPD und Asthma schreibt.</p>
+<div class="card">
+<h3 style="margin-top:0">Was du hier lernst</h3>
+<ol>
+<li>Die Bausteine: Lungenvolumina, Fluss, Widerstand</li>
+<li>Die Fluss-Volumen-Kurve: wie sie entsteht und wie sie sich verformt</li>
+<li>Soll, LLN und z-Score</li>
+<li>Die Bodyplethysmografie: Atemschleife, Überblähung, Emphysem</li>
+<li>Der Transferfaktor (Diffusion)</li>
+<li>Befundschema, COPD gegen Asthma</li>
+<li>Grenzwerte und Einteilungen nach Leitlinie</li>
+<li>Acht Befunde zum Üben, mit Kurven</li>
+</ol>
+</div>
+<div class="card small">
+<b>Quellen:</b> Criée et al. 2024, „Aktuelle Empfehlungen zur Lungenfunktionsdiagnostik“ (DGP, Deutsche Atemwegsliga u. a.), Atemwegs- und Lungenkrankheiten 50: 111–184. S2k-Leitlinie COPD 2026. Herold 2018 für Grundlagen. Die Aussagen tragen Fundstellen zum Nachprüfen. ${M()} heißt: Die Grafik vereinfacht bewusst. Die Regel daneben ist belegt.
+</div>`);
+
+/* ================= 1 BAUSTEINE ================= */
+add("1 · Bausteine","Die Lunge als Blasebalg",`
+<h2>Die Lunge als Blasebalg</h2>
+<p>Nach dem tiefsten Ausatmen ist die Lunge nie leer. Es bleibt immer das <b>Residualvolumen (RV)</b> zurück ${C(143)}. Nach dem tiefsten Einatmen ist sie maximal gefüllt, das ist die <b>totale Lungenkapazität (TLC)</b> ${C(143)}.</p>
+<svg id="b1Svg" viewBox="0 0 340 300"></svg>
+<p class="small">Säulen nach Criée Abb. 8 ${C(145)} ${M()}</p>
+<div class="tw"><table>
+<tr><th>Begriff</th><th>einfach gesagt</th></tr>
+<tr><td>VT</td><td>ein normaler Atemzug ${C(116)}</td></tr>
+<tr><td>FRC</td><td>was nach einem normalen Ausatmen in der Lunge bleibt, die „Ruhelage“ ${C(141)}</td></tr>
+<tr><td>ERV</td><td>was man aus der Ruhelage noch zusätzlich ausatmen kann ${C(116)}</td></tr>
+<tr><td>IRV</td><td>was man nach einem normalen Einatmen noch zusätzlich einatmen kann ${C(116)}</td></tr>
+<tr><td>VC</td><td>der größte Atemhub: von ganz voll (TLC) bis ganz leer (RV) ${C(115)}</td></tr>
+<tr><td>IC</td><td>aus der Ruhelage maximal einatembar, also FRC bis TLC ${C(121)}</td></tr>
+</table></div>
+${merk(`Alles, was durch den Mund geht (VT, VC, IC, FEV1), kann ein Spirometer messen. Das Residualvolumen verlässt die Lunge nie. Darum kann ein Spirometer RV und TLC nicht messen ${C(134)}. Dasselbe folgt für die FRC, weil sie das RV enthält. Dafür braucht man die Bodyplethysmografie oder ein Gasverdünnungsverfahren ${C("130, 152")}.`)}
+`,()=>drawVol($("b1Svg"),VB.VN));
+
+add("1 · Bausteine","Fluss, Druck, Widerstand",`
+<h2>Fluss, Druck, Widerstand</h2>
+<p>Luft strömt wie Strom in einem Draht: Der Fluss ist umso größer, je größer der Druckunterschied und je kleiner der Widerstand ist. Diese Analogie zum Ohmschen Gesetz (R = U/I) nutzt man, um den Atemwegswiderstand zu berechnen ${H(333)}.</p>
+<div class="card"><b>Fluss = Druck ÷ Widerstand</b><br><span class="small">Bei gleichem Druck halbiert ein doppelter Widerstand den Fluss. ${M()}</span></div>
+<p>Ein Atemwegswiderstand entsteht durch Schleimhautschwellung (z. B. obstruktive Bronchitis), Bronchospasmus (z. B. Asthma) oder Schleimverlegung ${C(142)}.</p>
+${phys(`Für die Ventilation braucht es einen Alveolardruck. Er entsteht, indem das Gas in der Lunge beim Einatmen dekomprimiert und beim Ausatmen komprimiert wird. Genau diese winzigen Volumenänderungen misst die Bodyplethysmografie ${C("136, 147")}.`)}
+${merk(`Zwei Dinge verkleinern den Fluss: enge Atemwege (Obstruktion) und weniger Luft zum Ausatmen (Restriktion). Die Fluss-Volumen-Kurve zeigt beides. Unterscheiden kann man sie erst mit dem Quotienten FEV1/FVC und der TLC ${C("125, 129")}.`)}
+`);
+
+/* ================= 2 FLUSS-VOLUMEN ================= */
+add("2 · Fluss-Volumen-Kurve","Wie die Kurve entsteht",`
+<h2>Wie die Fluss-Volumen-Kurve entsteht</h2>
+<p>Der Patient atmet zügig ganz ein und dann ohne Pause mit maximaler Kraft so lange aus, wie er kann ${C(115)}. Das Gerät trägt den Fluss (y-Achse) gegen das ausgeatmete Volumen (x-Achse) auf ${C(117)}.</p>
+<svg id="fvAnn" viewBox="0 0 340 246"></svg>
+<p class="small">Nach Criée Abb. 10 bzw. Atemwegsliga Folie 24 ${C(146)} ${M()}</p>
+<div class="tw"><table>
+<tr><th>Wert</th><th>Bedeutung</th></tr>
+<tr><td>PEF</td><td>Spitzenfluss, die Spitze der Kurve. Stark mitarbeitsabhängig ${C(117)}</td></tr>
+<tr><td>FEV1</td><td>Volumen, das in der ersten Sekunde ausgeatmet wird ${C(117)}</td></tr>
+<tr><td>FVC</td><td>forcierte Vitalkapazität, das Ende der Kurve auf der x-Achse ${C(116)}</td></tr>
+<tr><td>FEV1/FVC</td><td>Tiffeneau-Index: Anteil der FVC, der in der ersten Sekunde herauskommt ${C(117)}</td></tr>
+<tr><td>FEF25/50/75</td><td>Fluss, nachdem 25, 50 bzw. 75 % der FVC ausgeatmet sind ${C(118)}</td></tr>
+</table></div>
+${phys(`Bei maximal forcierter Ausatmung werden die Atemwege komprimiert ${C(117)}. Die Flüsse gegen Ende der Ausatmung (FEF50, FEF75) reagieren empfindlich auf jede Veränderung der kleinen Atemwege. Sichtbar wird das als Innenkrümmung der Kurve, oft schon bei normalem FEV1 ${C(118)}.`)}
+${pit(`FEF75 heißt in älteren Büchern MEF25, weil früher vom anderen Ende gezählt wurde ${C(118)}.`)}
+`,()=>drawFVann($("fvAnn")));
+
+add("2 · Fluss-Volumen-Kurve","Kurve verformen",`
+<h2>Wie sich die Kurve verformt</h2>
+<p class="small">Wähle ein Muster oder schiebe den Regler. Oben Ausatmung, unten Einatmung. Hell und gestrichelt: die Sollkurve. ${M()}</p>
+<div class="seg" id="fvPre"></div>
+<div class="ctl"><label>Obstruktion</label><input type="range" id="fvObs" min="0" max="100" value="0"><output id="fvObsO">0</output></div>
+<svg id="fvSvg" viewBox="0 0 340 250"></svg>
+<div class="out" id="fvOut"></div>
+`,initFV);
+
+add("2 · Fluss-Volumen-Kurve","Die Physik der Muster",`
+<h2>Warum die Kurven so aussehen</h2>
+<h3>Obstruktion: die Kurve hängt durch</h3>
+<p>Je schwerer die Obstruktion, desto stärker wird der absteigende Schenkel nach innen gekrümmt (konkav) ${H(332)}. Typisch sind ein niedriger PEF und eine Innenkrümmung. Die FVC ist anfangs oft noch normal ${C(125)}.</p>
+<h3>Emphysem: der Knick</h3>
+<p>Bei instabilen Atemwegen, etwa beim Emphysem, kollabieren die kleinen Atemwege früh in der Ausatmung („check valve“). Man sieht einen frühen Knick, danach einen flachen Verlauf ${H(332)}. Bei schwerer Obstruktion mit Atemwegskollaps sind FVC und PEF deutlich erniedrigt ${C(126)}. Luft bleibt hinter den kollabierten Atemwegen gefangen (Trapped Air). Darum ist die FVC bei Obstruktion oft kleiner als die langsam gemessene Vitalkapazität ${C(115)}.</p>
+<h3>Restriktion: klein, aber Form erhalten</h3>
+<p>Die Lunge ist steif oder kann sich nicht ausdehnen. Bei der pulmonalen Restriktion zieht die steife Lunge stark zurück und entleert sich schnell. Der PEF ist kaum erniedrigt, die Kurve wird nach außen gewölbt (konvex). Bei extrapulmonaler Restriktion, z. B. Muskelschwäche, ist die Kurve nur kleiner ${C(130)}.</p>
+<h3>Stenose: ein Plateau</h3>
+<p>Eine Enge der großen Atemwege kappt die hohen Flüsse, es entsteht ein Plateau ${C(127)}. Liegt die Enge außerhalb des Brustkorbs und ist sie beweglich, zeigt sich das Plateau beim Einatmen. Liegt sie innerhalb, zeigt es sich beim Ausatmen ${C(126)}.</p>
+${pit(`Ein exspiratorisches Plateau ist ein Warnsignal: an Tumor oder Stenose der großen Atemwege denken ${C(128)}. Vorher ausschließen, dass die Zähne das Mundstück einengen ${C(127)}.`)}
+`);
+
+add("2 · Fluss-Volumen-Kurve","Ist die Messung gut?",`
+<h2>Erst prüfen: Ist die Messung gut?</h2>
+<p>Ein Befund ist nur so gut wie die Mitarbeit. Prüfe vor jeder Auswertung ${C(119)}:</p>
+<ul>
+<li><b>Steiler Start:</b> Der PEF wird innerhalb von 150 ms erreicht.</li>
+<li><b>Keine Artefakte:</b> kein Husten, kein Glottisschluss, kein Leck, kein vorzeitiges Ende, keine schwankende Anstrengung.</li>
+<li><b>Sauberes Ende:</b> Plateau, d. h. in der letzten Sekunde weniger als 25 ml Volumenänderung, oder mindestens 15 s Ausatmung.</li>
+<li><b>Wiederholbar:</b> mindestens 3 gute Versuche. Bester und zweitbester Wert für FEV1 und FVC liegen höchstens 150 ml auseinander.</li>
+</ul>
+<p>Höchstens acht Versuche, sonst kann die Atmung selbst eine Bronchokonstriktion auslösen („Spirometer-Asthma“) ${C(120)}.</p>
+<p>Nach einer langsamen Einatmung mit Pause können die Flüsse und FEV1 bis zu 25 % niedriger sein. Darum zügig einatmen und sofort ausatmen ${C(117)}.</p>
+${merk(`Erst die Messung beurteilen, dann den Patienten. Beginnt die Ausatmung verzögert, sollte der Versuch wiederholt werden ${C(117)}. Verfehlte Akzeptanzkriterien werden dokumentiert, ebenso die Mitarbeit ${C(120)}.`)}
+`);
+
+/* ================= 3 Z-SCORE ================= */
+add("3 · z-Score","Soll, LLN, z-Score",`
+<h2>Soll, LLN und z-Score</h2>
+<p><b>Soll</b> ist der Mittelwert gesunder Menschen. In ihn gehen Alter, Ethnie, Geschlecht und vor allem die Körpergröße ein ${S(23)}. Auch Gesunde streuen um diesen Wert. Als untere Normgrenze (<b>LLN</b>) gilt die 5. Perzentile: Nur 5 % der Gesunden liegen darunter ${C(122)}.</p>
+<p>Der <b>z-Score</b> sagt, um wie viele Standardabweichungen ein Wert vom Soll abweicht. z = 0 ist genau das Soll. Die LLN liegt bei z = −1,645 ${C(122)}.</p>
+<div class="ctl"><label>z-Score</label><input type="range" id="zS" min="-50" max="20" value="-10"><output id="zSO">−1,0</output></div>
+<svg id="zSvg" viewBox="0 0 340 190"></svg>
+<div class="out" id="zOut"></div>
+<p class="small">Normalverteilung nach Criée Abb. 5 ${C(123)} ${M()}</p>
+${merk(`z ≥ −1,645: normal. z &lt; −1,645: pathologisch ${C(122)}. In der Spirometrie zählen nur Abweichungen nach unten ${C(122)}.`)}
+<p>Referenzwerte kommen von der Global Lung Initiative (GLI), sie decken 3 bis 95 Jahre ab ${C(121)}. Die COPD-Leitlinie verlangt GLI-Referenzwerte (E13, starke Empfehlung) ${S(23)}.</p>
+`,initZ);
+
+add("3 · z-Score","Warum % Soll täuschen kann",`
+<h2>Warum „% vom Soll“ täuschen kann</h2>
+<p>Mit dem Alter nimmt die Streuung der Werte zu. Im höheren Alter kann die LLN deshalb unter 70 % des Solls liegen ${C(123)}. Eine starre Grenze wie „80 % vom Soll“ übersieht, dass die Streubreite vom Alter abhängt ${C(122)}.</p>
+<div class="seg" id="pzPre"><button class="on" data-a="25">25 Jahre</button><button data-a="75">75 Jahre</button></div>
+<svg id="pzSvg" viewBox="0 0 340 170"></svg>
+<div class="out small" id="pzOut"></div>
+<h3>LLN oder fester Quotient 0,7?</h3>
+<p>GOLD definiert die Obstruktion international über FEV1/FVC &lt; 0,70 nach Bronchodilatation ${S(18)}. Bei über 60-Jährigen liegt die 5. Perzentile weit unter 0,7. Der feste Wert führt dort zu falsch-positiven COPD-Diagnosen. Bei unter 40-Jährigen liegt sie über 0,7, dort wird die COPD seltener erkannt ${C(127)}.</p>
+<blockquote>„In Deutschland soll jedoch primär als diagnosesichernd verwendet werden, dass der FEV1/FVC-Quotient unter der unteren Normgrenze (lower limit of normal, LLN) liegt.“</blockquote><p>${S(18)}</p>
+${merk(`Für die Frage „krank oder nicht?“ gilt z-Score bzw. LLN. Für den COPD-Schweregrad nach GOLD gilt weiter FEV1 in % vom Soll ${S("23, 26")}.`)}
+`,initPZ);
+
+/* ================= 4 BODYPLETHYSMOGRAFIE ================= */
+add("4 · Bodyplethysmografie","Die Kabine atmet mit",`
+<h2>Die Kabine atmet mit</h2>
+<p>Der Patient sitzt in einer fast luftdichten Kabine und atmet ruhig durch ein Mundstück. Die Kabine registriert die kleinen Volumenverschiebungen, mit denen die Lunge den Alveolardruck erzeugt, spiegelbildlich außerhalb des Brustkorbs ${C(136)}. Bei einem Gesunden mit 3,5 l Lungenvolumen sind das nur etwa 10 ml ${C(148)}.</p>
+<svg id="anSvg" viewBox="0 0 340 268"></svg>
+<p class="small">Aufbau nach Criée Abb. 3 und Foliensatz der Atemwegsliga (Folie 6) ${C(138)} ${M()}</p>
+<div class="ctl"><label>Widerstand Reff</label><input type="range" id="anR" min="10" max="100" value="20"><output id="anRO"></output></div>
+<div class="ctl"><label>Lungenvolumen</label><input type="range" id="anV" min="20" max="60" value="30"><output id="anVO"></output></div>
+<div class="btnrow"><button class="b" id="anPause">Pause</button></div>
+<div class="out" id="anOut"></div>
+${phys(`Je höher der Widerstand, desto mehr Druck braucht derselbe Fluss. Mehr Druck heißt mehr Kompression des Gases und damit mehr Verschiebevolumen. Je größer die Lunge, desto mehr Volumen muss für dieselbe Druckänderung komprimiert werden (Boyle-Mariotte: P × V = konstant ${C(148)}). Beides kippt die Schleife nach rechts ${C(138)}.`)}
+`,initAnim);
+
+add("4 · Bodyplethysmografie","Der Ablauf in vier Schritten",`
+<h2>Der Ablauf in vier Schritten</h2>
+<svg id="stepsSvg" viewBox="0 0 340 254"></svg>
+<p class="small">Volumen-Zeit-Verlauf, vereinfacht nach Criée Abb. 1 bzw. Atemwegsliga Folie 4 ${C(136)} ${M()}</p>
+<ol>
+<li><b>Bodyschleifen</b> in ruhiger Atmung: daraus der spezifische Widerstand sRaw.</li>
+<li><b>Verschluss bei FRC:</b> daraus das Lungenvolumen FRC.</li>
+<li><b>Verbundenes Manöver:</b> ganz aus- und ganz einatmen. Daraus RV und TLC.</li>
+<li><b>Forcierte Spirometrie:</b> die Fluss-Volumen-Kurve.</li>
+</ol>
+<p>Die Reihenfolge ist festgelegt ${C(137)}. Vorgaben zur Ruheatmung macht man nicht. Der Patient atmet so, dass seine Atemarbeit minimal ist. Nach kurzer Eingewöhnung bleiben Atemzugvolumen, Frequenz und FRC-Niveau konstant. Das ist gut reproduzierbar ${C(137)}.</p>
+<svg id="restSvg" viewBox="0 0 340 160"></svg>
+<p class="small">Nach Criée Abb. 2 bzw. Atemwegsliga Folie 5 ${C(137)} ${M()}</p>
+`,()=>{drawSteps($("stepsSvg"));drawRest($("restSvg"))});
+
+add("4 · Bodyplethysmografie","Die Atemschleife lesen",`
+<h2>Die Atemschleife lesen</h2>
+<p>Die aktuellen Empfehlungen nennen sie „Bodyschleife“. Synonyme sind Atem- bzw. Atmungsschleife oder sRaw-Schleife ${C(112)}. Aufgetragen wird der Fluss am Mund gegen das Verschiebevolumen der Kabine. Daraus ergibt sich der spezifische Atemwegswiderstand sRaw ${C(138)}.</p>
+<div class="seg" id="bsPre"></div>
+<div class="ctl"><label>Schweregrad</label><input type="range" id="bsS" min="0" max="100" value="0"><output id="bsSO"></output></div>
+<svg id="bsSvg" viewBox="0 0 340 252"></svg>
+<div class="out" id="bsOut"></div>
+<p class="small">Formen nach Criée Abb. 5 bzw. Atemwegsliga Folie 11 ${C(140)}. Pfeile: Richtung des Atemzugs.</p>
+<div class="tw"><table>
+<tr><th>Form</th><th>Bedeutung ${C("139–140")}</th></tr>
+<tr><td>steil, sehr schmal</td><td>normal</td></tr>
+<tr><td>schmal, wenig geöffnet, im Uhrzeigersinn geneigt</td><td>Enge der zentralen, großen Atemwege</td></tr>
+<tr><td>„Golfschläger“</td><td>kleine Atemwege: gefangene Luft, Überblähung, ungleich verteilte Belüftung</td></tr>
+<tr><td>spitzes „V“</td><td>Zwerchfellhochstand (z. B. Übergewicht) oder „Closing“: Verschluss peripherer Atemwege am Ende der Ausatmung</td></tr>
+<tr><td>s-förmig mit Plateau</td><td>Enge außerhalb des Brustkorbs, z. B. Kehlkopf</td></tr>
+</table></div>
+${merk(`Flacher = kranker. Die Neigung zeigt den spezifischen Widerstand, die Form zeigt, wo das Problem sitzt ${C("138–140")}.`)}
+`,initBS);
+
+add("4 · Bodyplethysmografie","Schleife: Drehung und Messung",`
+<h2>Wer dreht die Schleife?</h2>
+<svg id="bsSect" viewBox="0 0 340 252"></svg>
+<p>Gestrichelt: die Achse einer normalen, steilen Schleife zum Vergleich. Für die Rechtsdrehung sind sowohl der Atemwegswiderstand (Raw, rot) als auch das thorakale Gasvolumen (TGV, blau) verantwortlich. Welchen Anteil jeder hat, zeigt sich erst nach der FRC-Messung ${C(138)}.</p>
+<p class="small">Nach Criée Abb. 3 bzw. Atemwegsliga Folie 7 ${M()}</p>
+${rv("Für Fortgeschrittene: Wie das Gerät die Schleife ausmisst",`<svg id="bsMeas" viewBox="0 0 340 252"></svg>
+<p class="small">Nach Criée Abb. 12 bzw. Atemwegsliga Folie 29: sReff und sRtot (ohne Schraffur) ${C(148)} ${M()}</p>
+<ul><li><b>sReff</b> (gestrichelt): halbiert grob die Fläche der Schleife und bildet den tatsächlichen Atemaufwand ab, mit geringer Streuung ${C("139, 148")}.</li>
+<li><b>sRtot</b> (violett): Gerade durch die beiden äußersten Punkte der Schleife. Sie bezieht das Ende der Ausatmung stärker ein und streut mehr ${C("139, 148")}.</li>
+<li>Gewertet wird der Median aller gültigen Schleifen, angestrebt ist eine hohe Reproduzierbarkeit der letzten 5 ${C(138)}.</li></ul>`)}
+${pit(`In älteren Lehrbüchern heißen die Formen „Atemschleifen a–d“ ${H(333)}. Die aktuelle Einteilung K1–K5 stammt aus Criée 2024 ${C(140)}.`)}
+`);
+
+add("4 · Bodyplethysmografie","Volumen messen mit dem Verschluss",`
+<h2>Das Lungenvolumen messen</h2>
+<p>Am Ende einer normalen Ausatmung schließt ein Verschluss (Shutter) kurz den Atemweg, bei Kindern 3 Sekunden, bei Erwachsenen maximal 5 Sekunden. Der Patient atmet ruhig gegen den Verschluss weiter ${C("140–141")}. Es strömt keine Luft, das Gas in der Lunge wird nur zusammengedrückt und gedehnt.</p>
+<p>Aus Druckänderung und Volumenänderung berechnet das Gerät nach Boyle-Mariotte (P × V = konstant) das Gasvolumen in der Lunge, die <b>FRC</b> ${C(148)}.</p>
+<div class="ctl"><label>FRC (l)</label><input type="range" id="shV" min="15" max="75" value="30"><output id="shVO"></output></div>
+<svg id="shSvg" viewBox="0 0 340 228"></svg>
+<p class="small">Nach Criée Abb. 6 bzw. Atemwegsliga Folie 13 ${C(141)}</p>
+<div class="out" id="shOut"></div>
+${phys(`Stell dir eine Luftpumpe vor, deren Auslass zugehalten wird. Ist wenig Luft darin, steigt der Druck schon bei kleinem Drücken stark. Ist viel Luft darin, steigt er kaum. Eine große, überblähte Lunge zeigt darum eine flache Verschlusskurve ${C(141)}.`)}
+<p>Danach atmet der Patient ganz aus und ganz ein. So kommen RV und TLC dazu ${C(144)}:</p>
+<div class="card">RV = FRC − ERV<sub>max</sub><br>TLC = FRC − ERV<sub>max</sub> + IVC<sub>max</sub></div>
+${pit(`Atmet der Patient nicht ganz aus, wird das RV zu groß berechnet. Dann wird fälschlich eine Überblähung diagnostiziert ${C(144)}.`)}
+${rv("Für Fortgeschrittene: TGV ist nicht ganz FRC",`<svg id="tgvSvg" viewBox="0 0 340 186"></svg>
+<p>Gemessen wird das thorakale Gasvolumen (TGV) im Moment des Verschlusses. Es liegt messtechnisch immer etwas über der FRC, weil das Gerät die Atemumkehr erst nach Beginn der Einatmung sicher erkennt. Das bis zum Verschluss eingeatmete Volumen V<sub>diff</sub> wird abgezogen ${C(149)}.</p>
+<p class="small">Nach Criée Abb. 13 bzw. Atemwegsliga Folie 30 ${M()}</p>`)}
+`,()=>{initSh();drawTGV($("tgvSvg"))});
+
+add("4 · Bodyplethysmografie","Überblähung und Emphysem",`
+<h2>Überblähung und Emphysem im Volumenbild</h2>
+<p class="small">Säulen in % der Soll-TLC, nach Criée Abb. 8 bzw. Atemwegsliga Folie 21 ${C(145)}. Werte aus der Abbildung abgelesen. ${M()}</p>
+<div class="seg" id="vbPre"></div>
+<div class="ctl"><label>Überblähung</label><input type="range" id="vbHyp" min="0" max="100" value="0"><output id="vbHypO">0</output></div>
+<svg id="vbSvg" viewBox="0 0 340 300"></svg>
+<div class="out" id="vbOut"></div>
+<div class="card small" id="vbTxt"></div>
+${phys(`Bei Obstruktion kollabieren die Atemwege beim Ausatmen früh und Luft bleibt gefangen. Im Schema steigt das RV stärker als die TLC, darum schrumpft die Vitalkapazität (TLC − RV) ${C(145)}. Dass ein erhöhtes RV die Vitalkapazität erniedrigt, steht bei ${C(129)}. Die Leitlinie sagt es so:`)}
+<blockquote>„In der Spirometrie kann bei einer starken Überblähung die Vitalkapazität falsch niedrig imponieren.“</blockquote>
+<p>${S(19)} Dann kann FEV1/FVC normal aussehen, obwohl eine Obstruktion vorliegt ${S(19)}.</p>
+${merk(`Sind RV, FRC <b>und</b> TLC erhöht, ist ein Verlust der Rückstellkraft der Lunge wahrscheinlich, wie beim Emphysem. Sind nur RV und FRC erhöht und die TLC normal, ist das typisch für chronische Bronchitis oder Asthma ${C(146)}. RV/TLC zeigt den Grad der relativen Überblähung ${C(144)}.`)}
+`,initVB);
+
+add("4 · Bodyplethysmografie","Kleine Atemwege",`
+<h2>Warum die kleinen Atemwege sich verstecken</h2>
+${phys(`Die Atemwege verzweigen sich zur Peripherie hin immer weiter. Ihre Zahl wächst exponentiell, der Gesamtquerschnitt wird riesig. Eine Obstruktion der kleinen Atemwege erhöht den Gesamtwiderstand darum nur wenig. Sie zeigt sich indirekt über das Lungenvolumen ${C("141–142")}.`)}
+<blockquote>„Die Bestimmung der FRC mittels Ganzkörperplethysmographie dient der Beurteilung der kleinen, peripheren Atemwege.“</blockquote><p>${C(142)}</p>
+<ul>
+<li>Der Widerstand <b>Reff</b> bewertet vor allem die großen Atemwege ${C(142)}.</li>
+<li>Die <b>Volumina</b> (FRC, RV, RV/TLC) zeigen gefangene Luft aus der Peripherie ${C("142, 144")}.</li>
+<li>Der <b>Golfschläger</b> in der Schleife deutet auf ungleich verteilte Belüftung hin, typisch für den Beginn einer Lungenerkrankung ${C(140)}.</li>
+</ul>
+<p>Die COPD beginnt in den kleinen Atemwegen. In frühen Stadien entzieht sie sich dem spirometrischen Nachweis („stille Zone“) ${S(38)}.</p>
+${pit(`Bei gemischt obstruktiv-restriktiven Störungen gleicht das kleine Volumen den hohen Widerstand aus. Das sRaw bleibt dann normal. Hier Raw und TLC einzeln beurteilen ${C(139)}.`)}
+`);
+
+/* ================= 5 TRANSFERFAKTOR ================= */
+add("5 · Transferfaktor","Gasaustausch messen",`
+<h2>Gasaustausch: der Transferfaktor</h2>
+<p>Der Patient atmet ein Testgas mit wenig Kohlenmonoxid (CO) ein, hält etwa 10 Sekunden die Luft an und atmet aus. CO verhält sich beim Übertritt ins Blut ähnlich wie Sauerstoff, kommt in der Umgebungsluft aber nicht vor ${C("151–152")}. Wie viel CO verschwunden ist, zeigt den Gasaustausch.</p>
+<p>Die aufgenommene CO-Menge hängt ab von ${C(151)}:</p>
+<ul><li>der Dicke der Membran (Fibrose, Ödem)</li><li>der Größe der Austauschfläche (Emphysem, Resektion)</li><li>der Durchblutung</li><li>der Atemanhaltezeit</li></ul>
+<p>Ein Inertgas im Testgas (Helium oder Methan) zeigt, wie viel Lunge erreicht wurde. Das ist das Alveolarvolumen VA ${C(152)}. <b>KCO</b> ist die CO-Aufnahme pro Liter VA ${C(154)}.</p>
+<div class="seg" id="tlPre"></div>
+<div class="ctl"><label>VA (% Soll)</label><input type="range" id="tlVA" min="40" max="120" value="100"><output id="tlVAO"></output></div>
+<div class="ctl"><label>KCO (% Soll)</label><input type="range" id="tlK" min="30" max="140" value="100"><output id="tlKO"></output></div>
+<svg id="tlSvg" viewBox="0 0 340 150"></svg>
+<div class="out" id="tlOut"></div>
+${merk(`Kein Lungenfunktionswert hängt so eng mit dem Emphysem zusammen wie die TLCO, besonders als KCO ${S(20)}. Spirometrie und Bodyplethysmografie können ein Emphysem allein nicht nachweisen ${C(127)}.`)}
+${pit(`Anämie senkt die Werte, Polyglobulie (zu viele rote Blutkörperchen) erhöht sie ${C(153)}. Wer nicht tief genug einatmet (mindestens 85 %, besser 90 % der VC), hat eine falsch niedrige DLCO ${C(152)}.`)}
+`,initTL);
+
+/* ================= 6 BEFUNDEN ================= */
+const VB={
+ VN:{n:"Normal",rv:27,frc:42,vt:57,tlc:100,t:"Referenzvolumina."},
+ VHa:{n:"Absolute Überblähung (VHa)",rv:68,frc:77,vt:90,tlc:133,t:"Dynamische, absolute Überblähung: RV, FRC und TLC erhöht. Sind alle drei erhöht, ist ein Verlust der Rückstellkraft wie beim Emphysem wahrscheinlich ("+C(146)+")."},
+ VHr:{n:"Trapped Air (VHr)",rv:50,frc:59,vt:71,tlc:101,t:"Relative Überblähung: RV und FRC erhöht, TLC normal. Typisch für chronische Bronchitis oder Asthma ("+C(146)+")."},
+ VR:{n:"Restriktion (VR)",rv:17,frc:26,vt:35,tlc:57,t:"Restriktive Ventilationsstörung: alle Volumina klein."},
+ VM:{n:"Muskelschwäche (VM)",rv:26,frc:33,vt:41,tlc:67,t:"Atmungsmuskelschwäche."},
+ VZ:{n:"Zwerchfellhoch (VZ)",rv:26,frc:37,vt:49,tlc:86,t:"Zwerchfellhochstand. Übergewicht kann über einen Zwerchfellhochstand zur Luftnot führen ("+C(140)+")."},
+ Vx:{n:"Zentrale Enge (Vx)",rv:27,frc:42,vt:57,tlc:100,t:"Zentrale Obstruktion oder extrathorakale Einengung ohne Folgen für die Volumina."}
+};
+add("6 · Befunden","Das Befundschema",`
+<h2>Das Befundschema in sechs Schritten</h2>
+<svg id="schemaSvg" viewBox="0 0 340 438"></svg>
+<p class="small">Reihenfolge als Lernhilfe zusammengestellt ${M()}</p>
+<p>Am Ende steht ein Befundsatz, z. B.: <i>„Obstruktive Ventilationsstörung mit Überblähung, erhöhtem Atemwegswiderstand und eingeschränktem Transferfaktor, nach Bronchodilatation nicht normalisiert.“</i> ${M()}</p>
+<div class="small">Fundstellen: Qualität ${C(119)} · Obstruktion ${C(125)} · Schweregrad ${C(130)} · Restriktion ${C(130)} · Überblähung ${C(144)} · Widerstand und Schleife ${C("139–143")} · Gasaustausch ${C(154)} · Reversibilität ${C(167)}</div>
+${rv("Spirometrie-Algorithmus zum Durchtippen",`<p class="small">Nach Criée ${C(128)}</p><div class="card" id="treeS"></div>`)}
+${rv("Volumen-Algorithmus zum Durchtippen",`<p class="small">Nach Criée ${C(146)}</p><div class="card" id="treeV"></div>`)}
+`,()=>{drawSchema($("schemaSvg"));tree("treeS",TREE_S);tree("treeV",TREE_V)});
+
+add("6 · Befunden","COPD oder Asthma?",`
+<h2>COPD oder Asthma?</h2>
+<p>Allein das Ausmaß der Bronchodilatator-Antwort trennt die beiden nicht ${C(167)}. Diese Befunde helfen:</p>
+<div class="tw"><table>
+<tr><th>Befund</th><th>spricht für</th></tr>
+<tr><td>Obstruktion normalisiert sich nach Bronchodilatator <b>komplett</b></td><td><b>Asthma gesichert</b>, COPD ausgeschlossen ${C(167)}</td></tr>
+<tr><td>Obstruktion bleibt nach Bronchodilatator bestehen (FEV1/FVC weiter unter LLN), andere Ursachen ausgeschlossen</td><td>COPD ${S(16)}</td></tr>
+<tr><td>Bronchien reagieren überempfindlich im Methacholintest</td><td>klassisches Zeichen des Asthmas, aber nicht spezifisch ${C(157)}</td></tr>
+<tr><td>TLC, RV und FRC erhöht, TLCO bzw. KCO niedrig</td><td>Emphysem ${C(146)} ${S(20)}</td></tr>
+</table></div>
+${pit(`Eine positive Bronchodilatator-Antwort allein beweist kein Asthma. Bei COPD kann derselbe Patient einmal positiv und einmal negativ testen ${C(167)}.`)}
+${phys(`Bei COPD sinkt nach dem Bronchodilatator vor allem die Überblähung: RV und sRaw fallen deutlich, FEV1 steigt kaum. Nach der Entblähung arbeitet das Zwerchfell in günstigerer Stellung und entwickelt mehr Kraft, die Atemnot nimmt ab ${C(168)}.`)}
+<blockquote>„… dass die Entblähung die prädominante Antwort auf die akute Bronchodilatation bei COPD-Patienten ist“</blockquote><p>${C(168)}</p>
+`);
+
+add("6 · Befunden","Asthma in der Lungenfunktion",`
+<h2>Asthma in der Lungenfunktion</h2>
+<ul>
+<li><b>Normal heißt nicht gesund:</b> Der Methacholintest ist gerade für Patienten gedacht, bei denen klinisch ein Asthma vermutet wird, Spirometrie und Bodyplethysmografie aber keine Obstruktion zeigen ${C(158)}. Ein negativer Test schließt ein Asthma zum Testzeitpunkt mit hoher Wahrscheinlichkeit aus ${C(157)}.</li>
+<li><b>Peak-Flow zu Hause:</b> Die Schwankung des Spitzenflusses (PEF-Variabilität) korreliert gut mit dem Schweregrad der Obstruktion beim Asthma. Darum misst der Patient den PEF mehrmals täglich zur Verlaufs- und Therapiekontrolle. Peak-Flow-Meter zeigen l/min, nicht l/s ${C("117–118")}.</li>
+<li><b>Was die BD-Antwort beim Asthma verrät:</b> Je schlechter die Lungenfunktion, desto höher ist meist die Antwort. Patienten mit hoher Antwort haben in Studien ein höheres Exazerbationsrisiko. BDR-positive Patienten haben eine schlechtere Asthmakontrolle und sprechen besser auf eine ICS-basierte Therapie an als BDR-negative ${C(168)}.</li>
+<li><b>FeNO</b> (Stickstoffmonoxid in der Ausatemluft) kann eine Typ-2-Entzündung anzeigen und ist laut fachärztlicher Asthma-Leitlinie ein möglicher Baustein der Asthma-Diagnose. Rauchen senkt FeNO ${S(21)}.</li>
+<li><b>Anderes Kurvenbild:</b> Eine Enge außerhalb des Brustkorbs, z. B. eine Fehlfunktion der Stimmbänder (VCD, vocal cord dysfunction), zeigt eine eigene Kurvenform ${C(126)}.</li>
+</ul>
+<div class="pit"><b>Lücke:</b> Eine Asthma-Leitlinie (z. B. NVL Asthma, S2k Asthma, GINA) lag nicht im Volltext vor. Asthma-spezifische Einteilungen, etwa nach Asthmakontrolle, fehlen deshalb hier.</div>
+`);
+
+/* ================= 7 EINTEILUNGEN ================= */
+add("7 · Einteilungen","Obstruktion und Schweregrad",`
+<h2>Obstruktion und Schweregrad</h2>
+<p><b>Obstruktion</b> heißt: FEV1/FVC unter LLN, also z &lt; −1,645 ${C(125)}. In Deutschland gilt das auch für die COPD-Diagnose ${S(18)}.</p>
+<h3>Allgemein nach Criée ${C(131)}</h3>
+<p class="small">Bei Obstruktion wird FEV1 eingestuft, bei Restriktion die FVC.</p>
+<div class="tw"><table>
+<tr><th>Grad</th><th>z-Score</th><th>% Soll</th></tr>
+<tr><td>leicht</td><td>&lt; −1,645 bis −2,5</td><td>≥ 60 %</td></tr>
+<tr><td>mittelschwer</td><td>&lt; −2,5 bis −4,0</td><td>&lt; 60 – 40 %</td></tr>
+<tr><td>schwer</td><td>&lt; −4,0</td><td>&lt; 40 %</td></tr>
+</table></div>
+<p class="small">Im Befund beides angeben, % Soll und z-Score ${C(131)}.</p>
+<h3>Bei COPD: GOLD 1–4 ${S(26)}</h3>
+<div class="tw"><table>
+<tr><th>GOLD</th><th>FEV1 nach Bronchodilatator, % Soll</th></tr>
+<tr><td>1</td><td>≥ 80 %</td></tr><tr><td>2</td><td>&lt; 80 % und ≥ 50 %</td></tr><tr><td>3</td><td>&lt; 50 % und ≥ 30 %</td></tr><tr><td>4</td><td>&lt; 30 %</td></tr>
+</table></div>
+<p class="small">Gemessen wird nach Bronchodilatator ${S(27)}.</p>
+${dif(`Criée stuft jede Obstruktion dreistufig nach z-Score und % Soll ein ${C(131)}. Die COPD-Leitlinie behält für die COPD GOLD 1–4 in % Soll bei, damit Befunde mit Studien vergleichbar bleiben ${S("23, 26–27")}.`)}
+<div class="card"><b>Rechne selbst</b>
+<div class="ctl"><label>FEV1 % Soll</label><input type="number" id="gPct" value="45"></div>
+<div class="ctl"><label>FEV1 z-Score</label><input type="number" id="gZ" step="0.1" value="-3.2"></div>
+<div class="out" id="gOut"></div></div>
+`,initGold);
+
+add("7 · Einteilungen","Volumina und Widerstand",`
+<h2>Volumina und Widerstand</h2>
+<h3>Restriktion: TLC ${C(144)}</h3>
+<p class="small">Im Atemwegsliga-Foliensatz (Folie 19) steht bei „mittelschwer“ „&lt; 70–50 %“, im Artikel „≤ 70 – 50 %“. Maßgeblich ist der Artikel.</p>
+<div class="tw"><table><tr><th>Grad</th><th>z-Score</th><th>% Soll</th></tr>
+<tr><td>normal</td><td>≥ −1,645</td><td>&gt; LLN</td></tr><tr><td>leicht</td><td>&lt; −1,645 bis −2,5</td><td>&gt; 70 %</td></tr><tr><td>mittelschwer</td><td>&lt; −2,5 bis −4,0</td><td>≤ 70 – 50 %</td></tr><tr><td>schwer</td><td>&lt; −4,0</td><td>&lt; 50 %</td></tr></table></div>
+<h3>Überblähung: RV und RV/TLC ${C(144)}</h3>
+<div class="tw"><table><tr><th>Grad</th><th>z-Score</th><th>RV % Soll</th><th>RV/TLC</th></tr>
+<tr><td>normal</td><td>≤ 1,645</td><td>≤ ULN</td><td>≤ ULN</td></tr><tr><td>leicht</td><td>&gt; 1,645 bis 2,5</td><td>≤ 140 %</td><td>≤ 40 %</td></tr><tr><td>mittelschwer</td><td>&gt; 2,5 bis 4,0</td><td>&gt; 140 – 170 %</td><td>&gt; 40 – 60 %</td></tr><tr><td>schwer</td><td>&gt; 4,0</td><td>&gt; 170 %</td><td>&gt; 60 %</td></tr></table></div>
+<h3>Spezifischer Widerstand sReff (ab 11 Jahren) ${C(139)}</h3>
+<div class="tw"><table><tr><th>normal</th><th>leicht</th><th>mittelschwer</th><th>schwer</th></tr>
+<tr><td>≤ 1,2 kPa·s</td><td>&gt; 1,2 – 2,0</td><td>&gt; 2,0 – 4,0</td><td>&gt; 4</td></tr></table></div>
+<p class="small">Für sRaw gelten feste Grenzen statt Sollwerte, weil es kaum von Alter, Größe und Geschlecht abhängt ${C(139)}.</p>
+<h3>Atemwegswiderstand Reff (Erwachsene) ${C(143)}</h3>
+<div class="tw"><table><tr><th>normal</th><th>leicht</th><th>mittelschwer</th><th>schwer</th></tr>
+<tr><td>≤ 0,3 kPa·s/l</td><td>&gt; 0,3 – 0,5</td><td>&gt; 0,5 – 1,0</td><td>&gt; 1,0</td></tr></table></div>
+${rv("Für Fortgeschrittene",`<p>Neben sReff gibt es sRtot (bzw. Rtot). Er bezieht das Ende der Ausatmung stärker ein und streut deshalb mehr ${C(139)}. Ältere Lehrbuchgrenzen für den Widerstand (0,35 / 0,6 / 1,2) ${H(332)} entsprechen nicht der aktuellen Tabelle.</p>`)}
+`);
+
+add("7 · Einteilungen","Gasaustausch",`
+<h2>Gasaustausch: TLCO</h2>
+<div class="tw"><table><tr><th>Grad</th><th>z-Score</th><th>% Soll</th></tr>
+<tr><td>normal</td><td>≥ −1,645 (LLN)</td><td>≥ LLN</td></tr><tr><td>leicht</td><td>&lt; −1,645 bis ≥ −2,5</td><td>&lt; LLN bis ≥ 60 %</td></tr><tr><td>mittelschwer</td><td>&lt; −2,5 bis ≥ −4</td><td>&lt; 60 % bis ≥ 40 %</td></tr><tr><td>schwer</td><td>&lt; −4</td><td>&lt; 40 %</td></tr></table></div>
+<p>${C(154)}</p>
+<ul>
+<li>COPD: bei Erstdiagnose TLCO bestimmen, nach 12 Monaten wiederholen ${S(19)}.</li>
+<li>Unter 50 % des Solls steigt die Wahrscheinlichkeit eines (weiter abzuklärenden) Emphysems ${S(27)}.</li>
+<li>Eine Blutgasanalyse in Ruhe ersetzt die TLCO nicht ${C(155)}.</li>
+</ul>
+${pit(`Ein fester Normalwert „ab 75 % Soll“ ${H(335)} gilt nicht mehr. Normal heißt ≥ LLN ${C(154)}.`)}
+`);
+
+add("7 · Einteilungen","Reversibilität",`
+<h2>Bronchodilatationstest</h2>
+<p>Lungenfunktion messen, kurzwirksames Spray geben (z. B. 2 Hübe β2-Mimetikum), nach 15 Minuten erneut messen ${C(167)}.</p>
+<div class="tw"><table>
+<tr><th>Quelle</th><th>positiv, wenn FEV1 steigt um</th></tr>
+<tr><td>COPD-Leitlinie ${S(19)}</td><td>≥ 10 % des Sollwerts</td></tr>
+<tr><td>Asthma-Leitlinie, zitiert in der COPD-Leitlinie ${S(19)}</td><td>≥ 200 ml <b>und</b> ≥ 12 % des Ausgangswerts</td></tr>
+</table></div>
+<div class="card"><b>Rechne selbst</b>
+<div class="ctl"><label>FEV1 vor (l)</label><input type="number" id="bdPre" step="0.01" value="1.60"></div>
+<div class="ctl"><label>FEV1 nach (l)</label><input type="number" id="bdPost" step="0.01" value="1.85"></div>
+<div class="ctl"><label>FEV1 Soll (l)</label><input type="number" id="bdSoll" step="0.01" value="3.20"></div>
+<div class="out" id="bdOut"></div></div>
+<h3>In der Kabine ${C(147)}</h3>
+<svg id="bdLoop" viewBox="0 0 340 250"></svg>
+<p class="small">Typisch für Asthma ist eine teilweise bis vollständige Reversibilität: sReff wird kleiner oder sogar normal, die Schleife steiler ${C(145)} ${M()}</p>
+<div class="tw"><table><tr><th>Reversibilität</th><th>sReff</th><th>Reff</th></tr>
+<tr><td>keine</td><td>unverändert</td><td>Δ &lt; 20 %</td></tr><tr><td>teilweise</td><td>kleiner</td><td>Δ ≥ 20 – 50 %</td></tr><tr><td>vollständig</td><td>im Normbereich</td><td>Reff und FRC im Normbereich</td></tr></table></div>
+${dif(`Für die COPD gilt bewusst ein anderes Kriterium als für das Asthma. Bei COPD soll eine relevante Antwort <i>ausgeschlossen</i> werden, und ältere Patienten haben stärker schwankende Messwerte ${S(19)}.`)}
+${rv("Für Fortgeschrittene: Methacholintest",`<p>Positiv bei FEV1-Abfall um 20 % oder sReff-Anstieg um 100 % auf mindestens 2 kPa·s ${C("159–160, 162")}. Einstufung nach der kumulativen Dosis ${C(163)}:</p><div class="tw"><table><tr><th>Dosis (mg)</th><th>Hyperreagibilität</th></tr><tr><td>&lt; 0,06</td><td>hochgradig</td></tr><tr><td>0,06 bis &lt; 0,24</td><td>mittelgradig</td></tr><tr><td>0,24 bis &lt; 0,96</td><td>leichtgradig</td></tr><tr><td>≥ 0,96</td><td>keine</td></tr></table></div><p>Criée nennt als obere Normgrenze des FEV1-Anstiegs in der größten Normalwertstudie 284 ml, 12 % vom Ausgangswert bzw. 10 % Soll ${C(167)}.</p>`)}
+`,()=>{initBD();drawLoop($("bdLoop"),{sR:3.2},{post:{sR:.7},single:true,title:"sReff vor (blau) und nach (grün) Bronchodilatator"})});
+
+add("7 · Einteilungen","COPD-Leitlinie: der Diagnoseweg",`
+<h2>COPD-Leitlinie: der Diagnoseweg</h2>
+<p>Bei Verdacht auf COPD gehören immer Bodyplethysmografie, Bronchodilatationstest und Transferfaktor dazu (starke Empfehlung) ${S(19)}.</p>
+<p class="small">Tippe dich durch das Flussdiagramm der Leitlinie (vereinfacht) ${S(16)}:</p>
+<div class="card" id="treeC"></div>
+<p class="small">Normalisiert sich die Obstruktion nach dem Bronchodilatator komplett, ist nach Criée ein Asthma gesichert ${C(167)}.</p>
+<h3>Wenn der Quotient noch normal ist</h3>
+<p><b>PRISm</b> (preserved ratio impaired spirometry): FEV1/FVC ≥ 0,7, aber FEV1 &lt; 80 % Soll. Diese Gruppe hat ein erhöhtes Sterberisiko, zum Teil wie bei GOLD 1/2 ${S(22)}.</p>
+${dif(`Criée verlangt bei normalem Quotienten und verminderter FVC und/oder FEV1 die TLC: Ist sie erniedrigt, liegt eine Restriktion vor. Ist sie normal oder erhöht, heißt das Muster „unspezifisch“ (NSP, non specific pattern) ${C(127)}.`)}
+${rv("Für Fortgeschrittene: Werte, die die Therapie steuern",`<ul><li>Überblähung ohne Obstruktion bei Symptomen (CAAT ≥ 10 und/oder mMRC ≥ 2): Therapieversuch mit dualer Bronchodilatation kann erwogen werden ${S(38)}.</li><li>Lungenvolumenreduktion kann erwogen werden bei FEV1 &lt; 45 %, starken Symptomen, RV ≥ 175 % Soll und 6-Minuten-Gehstrecke &lt; 500 m ${S(56)}.</li></ul>`)}
+`,()=>tree("treeC",TREE_C));
+
+/* ================= 8 BEFUNDE ÜBEN ================= */
+/* Tabellenzeile: [Parameter, Messwert, %Soll, z, nachBD] */
+const CASES=[
+{t:"Befund 1 · 45-jährige Frau, Routine",fv:"normal",lp:{sR:.8},vol:{rv:32,frc:52,vt:62,tlc:102},
+ tab:[["FEV1/FVC","0,82","","−0,3"],["FEV1","3,05 l","98 %","−0,1"],["FVC","3,72 l","101 %","+0,1"],["PEF","6,9 l/s","97 %",""],["TLC","5,45 l","102 %","+0,2"],["FRC","2,80 l","100 %","0,0"],["RV","1,70 l","103 %","+0,2"],["RV/TLC","31 %","","+0,2"],["sReff","0,8 kPa·s","",""],["Reff","0,26 kPa·s/l","",""],["TLCO","7,6","95 %","−0,3"]],frc:2.8,
+ steps:[["1 Qualität","Steiler Start, sauberes Ende: verwertbar "+C(119)],["2 Obstruktion?","Nein: FEV1/FVC z −0,3 liegt über −1,645 "+C(122)],["3 Volumina","TLC und RV/TLC normal "+C(144)],["4 Widerstand","sReff 0,8 ≤ 1,2: normal. Schleife steil und schmal "+C("139–140")],["5 Gasaustausch","normal "+C(154)],["Befundsatz","<i>Normale Lungenfunktion ohne Hinweis auf Obstruktion, Restriktion, Überblähung oder Gasaustauschstörung.</i>"]]},
+{t:"Befund 2 · 29-jähriger Mann, anfallsweise Atemnot",fv:"leicht",post:"normal",lp:{sR:2.4},vol:{rv:38,frc:62,vt:70,tlc:104},
+ tab:[["FEV1/FVC","0,63","","−2,4"],["FEV1","2,38 l","68 %","−2,6"],["FVC","3,78 l","95 %","−0,4"],["PEF","6,4 l/s","65 %",""],["TLC","6,90 l","104 %","+0,4"],["FRC","4,10 l","125 %","+2,0"],["RV","2,52 l","140 %","+1,8"],["RV/TLC","37 %","","+1,9"],["sReff","2,4 kPa·s","",""],["Reff","0,55 kPa·s/l","",""],["TLCO","9,8","98 %","−0,1"]],bd:[["FEV1/FVC","0,79","z −0,6"],["FEV1","3,16 l","90 %"],["FVC","4,00 l",""],["sReff","1,0 kPa·s",""]],frc:4.1,
+ steps:[["2 Obstruktion?","Ja: z −2,4 &lt; −1,645 "+C(125)+". Kurve mit Innenkrümmung "+C(125)],["Schweregrad","FEV1 nach z-Score (−2,6) mittelschwer, nach % Soll (68 %) leicht. Darum beides angeben "+C(131)],["3 Volumina","TLC normal, RV, FRC und RV/TLC erhöht: Überblähung bei normaler TLC, typisch für chronische Bronchitis oder Asthma "+C(146)],["4 Widerstand","sReff 2,4: mittelschwer. Schleife nach rechts geneigt "+C(139)],["5 Gasaustausch","normal (98 %, z −0,1) "+C(154)],["6 Reversibilität","+780 ml, +33 % vom Ausgangswert, +22 % vom Soll. FEV1/FVC und sReff danach normal: komplette Normalisierung (grüne Kurve) "+C("139, 147")],["Befundsatz","<i>Obstruktive Ventilationsstörung (z-Score mittelschwer, % Soll leicht) mit erhöhtem Atemwegswiderstand und Überblähung, nach Bronchodilatation vollständig normalisiert. Damit ist ein Asthma gesichert</i> "+C(167)]]},
+{t:"Befund 3 · 68-jähriger Mann, Ex-Raucher, Belastungsdyspnoe",fv:"koll",post:"koll",lp:{type:"K3",sR:4.2},vol:{rv:79,frc:91,vt:99,tlc:125},
+ tab:[["FEV1/FVC","0,46","","−3,3"],["FEV1","1,10 l","35 %","−4,1"],["FVC","2,40 l","64 %","−2,4"],["PEF","3,1 l/s","35 %",""],["TLC","8,40 l","125 %","+2,4"],["FRC","6,10 l","175 %","+4,0"],["RV","5,30 l","225 %","+5,0"],["RV/TLC","63 %","","+4,5"],["sReff","4,2 kPa·s","",""],["Reff","0,66 kPa·s/l","",""],["TLCO","2,8","35 %","−4,4"],["KCO","","42 %",""]],bd:[["FEV1/FVC","0,45","z −3,4"],["FEV1","1,18 l","38 % / z −3,9"],["FVC","2,62 l","70 %"],["RV","","210 %"],["sReff","3,8 kPa·s",""]],frc:6.1,
+ steps:[["2 Obstruktion?","Ja: z −3,3 (nach Bronchodilatator −3,4) "+C(125)+". Kurve mit frühem Knick, typisch für kollabierende Atemwege "+C(126)+" "+H(332)],["Schweregrad","Nach Bronchodilatator FEV1 38 %: GOLD 3 "+S(26)+". Nach Criée: z −3,9 mittelschwer, % Soll schwer "+C(131)],["Warum ist die FVC klein?","Nicht wegen einer Restriktion, denn die TLC ist erhöht. Das hohe RV verkleinert die Vitalkapazität "+S(19)],["3 Volumina","RV 210–225 % und RV/TLC 63 %: schwere Überblähung "+C(144)+". RV, FRC und TLC erhöht: Verlust der Rückstellkraft wie beim Emphysem wahrscheinlich "+C(146)],["4 Widerstand und Schleife","sReff 4,2: schwer "+C(139)+". Reff 0,66: mittelschwer "+C(143)+". Schleife als Golfschläger: kleine Atemwege, gefangene Luft "+C(140)],["5 Gasaustausch","TLCO 35 %: schwer "+C(154)+". Unter 50 % steigt die Wahrscheinlichkeit eines Emphysems "+S(27)],["6 Reversibilität","FEV1 +80 ml = +2,5 % vom Soll: unter 10 %, also negativ "+S(19)+". Das RV sinkt etwas: Bei COPD antwortet vor allem die Überblähung "+C(168)],["Befundsatz","<i>Obstruktive Ventilationsstörung, GOLD 3 (z-Score mittelschwer, % Soll schwer), ohne relevante FEV1-Zunahme nach Bronchodilatation (nicht vollständig reversibel, sReff und RV nur leicht rückläufig), mit schwerer Lungenüberblähung, schwer erhöhtem spezifischem Atemwegswiderstand (sReff 4,2) und schwer eingeschränktem Transferfaktor. Vereinbar mit einer COPD vom Emphysemtyp.</i>"]]},
+{t:"Befund 4 · 70-jähriger Mann, trockener Husten",fv:"restr",lp:{sR:.7},vol:{rv:20,frc:31,vt:39,tlc:58},
+ tab:[["FEV1/FVC","0,88","","+1,0"],["FEV1","2,10 l","60 %","−2,6"],["FVC","2,40 l","55 %","−3,5"],["PEF","6,0 l/s","75 %",""],["TLC","3,90 l","58 %","−3,8"],["FRC","2,10 l","62 %","−2,9"],["RV","1,33 l","60 %","−2,2"],["RV/TLC","34 %","","+0,8"],["sReff","0,7 kPa·s","",""],["Reff","0,30 kPa·s/l","",""],["TLCO","2,9","38 %","−4,2"]],frc:2.1,
+ steps:[["2 Obstruktion?","Nein, der Quotient ist sogar hoch "+C(125)],["3 Restriktion?","Ja: TLC unter LLN. z −3,8 bzw. 58 %: mittelschwer "+C(144)+". RV/TLC normal: einfache Restriktion "+C(146)],["Kurve","Klein, nach außen gewölbt: Die steife Lunge entleert sich schnell (pulmonale Restriktion) "+C(130)],["Schweregrad","FVC z −3,5 bzw. 55 %: mittelschwer "+C(131)],["4 Widerstand","sReff 0,7 und Reff 0,30: normal "+C("139, 143")],["5 Gasaustausch","TLCO 38 %: schwer "+C(154)],["Befundsatz","<i>Mittelschwere einfache restriktive Ventilationsstörung mit schwer eingeschränktem Transferfaktor, ohne Obstruktion, mit normalem Atemwegswiderstand.</i>"]]},
+{t:"Befund 5 · 55-jährige Frau, Sarkoidose bekannt",fv:"mixed",lp:{sR:1.2},vol:{rv:30.6,frc:39,vt:49,tlc:68},
+ tab:[["FEV1/FVC","0,58","","−2,6"],["FEV1","1,07 l","37 %","−4,2"],["FVC","1,85 l","51 %","−3,4"],["PEF","3,0 l/s","46 %",""],["TLC","3,50 l","68 %","−2,9"],["FRC","2,00 l","70 %","−2,0"],["RV","1,58 l","85 %","−0,6"],["RV/TLC","45 %","","+2,0"],["sReff","1,2 kPa·s","",""],["Reff","0,53 kPa·s/l","",""],["TLCO","4,0","55 %","−3,0"]],frc:2.0,
+ steps:[["2 Obstruktion?","Ja: z −2,6 "+C(125)],["3 Restriktion?","Ja: TLC unter LLN (z −2,9, 68 %): mittelschwer "+C(144)],["Algorithmus","TLC unter LLN, RV/TLC erhöht, FEV1/FVC unter LLN: obstruktiv-restriktive Einschränkung "+C(146)+". Das kommt z. B. bei der Sarkoidose II und III vor "+C(130)],["4 Falle Widerstand","sReff ist mit 1,2 gerade noch normal und die Schleife wirkt unauffällig, weil das kleine Volumen den Widerstand ausgleicht. Reff 0,53 ist mittelschwer erhöht. Darum Raw und TLC getrennt beurteilen "+C("139, 143")],["5 Gasaustausch","TLCO 55 %: mittelschwer "+C(154)],["Befundsatz","<i>Kombinierte obstruktiv-restriktive Ventilationsstörung (Restriktion nach TLC mittelschwer, FEV1 nach z-Score und % Soll schwer) mit mittelschwer erhöhtem Atemwegswiderstand und mittelschwer eingeschränktem Transferfaktor.</i>"]]},
+{t:"Befund 6 · 49-jähriger Mann, BMI 42, Belastungsdyspnoe",fv:"klein",lp:"K4",vol:{rv:32,frc:37,vt:45,tlc:80},
+ tab:[["FEV1/FVC","0,82","","−0,4"],["FEV1","2,46 l","61 %","−2,8"],["FVC","3,00 l","59 %","−3,0"],["PEF","6,8 l/s","76 %",""],["TLC","5,30 l","80 %","−1,9"],["FRC","2,42 l","66 %","−2,5"],["RV","2,12 l","105 %","+0,3"],["RV/TLC","40 %","","+2,0"],["sReff","0,8 kPa·s","",""],["Reff","0,30 kPa·s/l","",""],["TLCO","8,9","92 %","−0,5"]],frc:2.42,
+ steps:[["2 Obstruktion?","Nein "+C(125)],["3 Volumina","TLC unter LLN, RV/TLC erhöht, keine Obstruktion: komplexe Restriktion. Die FRC ist erniedrigt. Die FVC ist im Verhältnis zur TLC unverhältnismäßig klein, häufig bei Adipositas "+C(146)],["Kurve","Kleiner, aber nicht verformt: extrapulmonale Restriktion "+C(130)],["4 Schleife","Spitzes „V“: Zwerchfellhochstand "+C(140)],["Leitlinie","PRISm nach S2k: FEV1/FVC ≥ 0,7, FEV1 &lt; 80 % Soll. Adipöse mit restriktiver Komponente sind in dieser Gruppe häufiger "+S(22)],["5 Gasaustausch","normal (z −0,5) "+C(154)],["Befundsatz","<i>Komplexe restriktive Ventilationsstörung (TLC leicht, FVC mittelschwer vermindert) mit Zwerchfellhochstand-Muster, ohne Obstruktion, bei normalem Transferfaktor. Vereinbar mit Adipositas.</i>"]]},
+{t:"Befund 7 · 61-jähriger Raucher, zunehmender Stridor",fv:"vint",lp:"K2",vol:{rv:31,frc:49,vt:57,tlc:98},
+ tab:[["FEV1/FVC","0,76","","−1,0"],["FEV1","2,50 l","80 %","−1,5"],["FVC","3,29 l","85 %","−1,2"],["PEF","2,6 l/s","40 %",""],["TLC","6,60 l","98 %","−0,2"],["FRC","3,30 l","100 %","0,0"],["RV","2,10 l","102 %","+0,1"],["RV/TLC","32 %","","+0,2"],["sReff","2,2 kPa·s","",""],["Reff","0,62 kPa·s/l","",""],["TLCO","8,4","96 %","−0,3"]],frc:3.3,
+ steps:[["2 Obstruktion?","Nach der Definition nein: FEV1/FVC z −1,0 liegt über −1,645 "+C(125)],["Was fällt auf?","PEF stark erniedrigt, Quotient normal: Die hohen Flüsse sind „gekappt“ "+C(127)],["Kurve","Plateau in der Ausatmung "+C(126)],["Warnsignal","Bei einem exspiratorischen Plateau an Tumor oder Stenose der großen Atemwege denken "+C(128)],["3 Volumina","normal: zentrale Enge ohne Folgen für die Volumina "+C(145)],["4 Widerstand","sReff 2,2: mittelschwer erhöht. Schmale, nach rechts geneigte Schleife: Enge der zentralen Atemwege "+C("139–140")],["5 Gasaustausch","normal (96 %, z −0,3) "+C(154)],["Nächster Schritt","Bei begründetem Verdacht auf eine zentrale Atemwegsstenose sollte zusätzlich forciert eingeatmet werden "+C("127–128")],["Befundsatz","<i>Hinweis auf eine Stenose der großen Atemwege mit mittelschwer erhöhtem Atemwegswiderstand bei normalen Volumina und normalem Transferfaktor. Weitere Abklärung erforderlich.</i>"]]},
+{t:"Befund 8 · 24-jährige Frau, Husten bei Belastung",fv:"normal",lp:{sR:.9},vol:{rv:28,frc:53,vt:62,tlc:104},
+ tab:[["FEV1/FVC","0,81","","−0,5"],["FEV1","3,40 l","95 %","−0,4"],["FVC","4,20 l","98 %","−0,1"],["PEF","7,0 l/s","96 %",""],["TLC","5,85 l","104 %","+0,3"],["FRC","3,00 l","102 %","+0,1"],["RV","1,60 l","100 %","0,0"],["RV/TLC","27 %","","−0,2"],["sReff","0,9 kPa·s","",""],["Reff","0,28 kPa·s/l","",""],["TLCO","8,6","98 %","−0,1"]],mch:[["Ausgang","—","0,9 kPa·s","—"],["Stufe 1","0,015 mg","1,0 kPa·s","−2 %"],["Stufe 2","0,060 mg","1,3 kPa·s","−5 %"],["Stufe 3","0,240 mg","2,1 kPa·s","−12 %"]],frc:3.0,
+ steps:[["2 Obstruktion?","Nein, Spirometrie und Widerstand normal "+C("125, 139")],["Warum trotzdem testen?","Der Methacholintest ist für klinischen Asthmaverdacht ohne nachweisbare Obstruktion gedacht "+C(158)],["Ist der Test positiv?","Ja: sReff um mindestens 100 % gestiegen und ≥ 2 kPa·s. Das reicht, auch wenn FEV1 noch keine 20 % gefallen ist "+C("162–163")],["Provokationsdosis","Die Schwelle (+100 % = 1,8 kPa·s) liegt zwischen Stufe 2 (+44 %) und Stufe 3 (+133 %). Halblogarithmisch interpoliert ergibt sich PD+100 sReff ≈ 0,14 mg "+C(161)],["Einstufung","0,14 mg liegt zwischen 0,06 und 0,24 mg: mittelgradige bronchiale Hyperreagibilität "+C(163)],["Einordnung","Typisches Zeichen eines Asthmas, aber nicht spezifisch "+C(157)],["Befundsatz","<i>Normale Ruhe-Lungenfunktion. Im Methacholintest mittelgradige bronchiale Hyperreagibilität, passend zum klinischen Asthmaverdacht.</i>"]]}
+];
+CASES.forEach((c,i)=>add("8 · Befunde üben",c.t,`
+<p class="tag">Befunde selbst schreiben · Werte fiktiv</p>
+<h2>${c.t}</h2>
+<div class="card" style="background:#eef4fb;color:#1c1c1e">${c.post||c.bd?`<p class="small" style="margin:0;color:#4a5566">blau: vor, grün: nach Bronchodilatator</p>`:""}<svg id="cf${i}" viewBox="0 0 340 246"></svg>
+<svg id="ct${i}" viewBox="0 0 340 170"></svg>
+<svg id="cl${i}" viewBox="0 0 340 252"></svg>
+<svg id="cc${i}" viewBox="0 0 340 228"></svg>
+<p class="small" style="color:#4a5566">Kurven nachgezeichnet nach den Formen bei Criée und im Foliensatz der Atemwegsliga ${C("125–126, 140–141")} ${M()}</p></div>
+<div class="card">${protocol(c)}${c.mch?`<p style="margin:8px 0 2px;font-size:11.5px;font-weight:800">METHACHOLIN-PROVOKATION</p><table style="font-size:11.5px"><tr><th>Stufe</th><th>kumulativ</th><th>sReff</th><th>FEV1</th></tr>${c.mch.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</table><p class="small">Dosisstufen des empfohlenen Protokolls ${C(160)}</p>`:""}</div>
+<div class="card"><svg id="cv${i}" viewBox="0 0 340 300"></svg><p class="small">Lerngrafik, kein Teil eines Ausdrucks: Volumina in % der Soll-TLC ${M()}</p></div>
+<textarea id="ta${i}" placeholder="Dein Befund …" style="width:100%;min-height:80px;font:inherit;border:0;border-radius:12px;padding:10px;background:var(--card);color:var(--txt)"></textarea>
+<p class="small">Geh das Schema Schritt für Schritt durch:</p>
+${(c.steps[0][0]==="1 Qualität"?c.steps:[["1 Qualität","In dieser Übung vorausgesetzt: steiler Start, keine Artefakte, sauberes Ende, wiederholbar "+C(119)],...c.steps]).map(s=>rv(s[0],`<div class="step">${s[1]}</div>`)).join("")}
+`,()=>{const n=t=>parseFloat(String(t).replace(",","."));const row=k=>c.tab.find(x=>x[0]===k);
+ const fvcI=n(row("FVC")[1]),pefI=n(row("PEF")[1]);const cfg={...FV[c.fv],fvc:fvcI,pef:pefI};if(cfg.pe)cfg.peL=pefI;
+ let pcfg=null;if(c.post){const bf=c.bd.find(x=>x[0]==="FVC"),b1=c.bd.find(x=>x[0]==="FEV1");pcfg={...FV[c.post],fvc:n(bf[1]),pef:pefI*n(b1[1])/n(row("FEV1")[1])}}
+ const pc=k=>n(row(k)[1])/(n(row(k)[2])/100);drawFV($("cf"+i),cfg,pcfg,[pc("FVC"),pc("PEF")]);
+ const sT=n(row("TLC")[1])/(n(row("TLC")[2])/100),ref={rv:n(row("RV")[1])/(n(row("RV")[2])/100)/sT*100,frc:n(row("FRC")[1])/(n(row("FRC")[2])/100)/sT*100,tlc:100};ref.vt=ref.frc+10;c.ref=ref;const r=c.tab[0][1],fv=c.tab.find(x=>x[0]==="FVC");const pr=c.bd&&c.bd.find(x=>x[0]==="FVC");
+ drawVT($("ct"+i),n(fv[1]),n(r),pr?[n(pr[1]),n(c.bd[0][1])]:null);
+ {const L0=typeof c.lp==="string"?LOOP[c.lp]:c.lp,ps=c.bd&&c.bd.find(x=>x[0]==="sReff");drawLoop($("cl"+i),L0,ps?{post:{...L0,sR:n(ps[1])},title:"Bodyschleife vor und nach Bronchodilatator"}:undefined)}drawClosure($("cc"+i),c.frc);drawVol($("cv"+i),c.vol,false,c.ref);
+ const ta=$("ta"+i);try{ta.value=localStorage.getItem("lufu2_ta"+i)||""}catch(e){}ta.oninput=()=>{try{localStorage.setItem("lufu2_ta"+i,ta.value)}catch(e){}}}));
+
+/* ================= GLOSSAR ================= */
+const GL0=[
+["6MGT","6-Minuten-Gehtest",S(56)],["AX","Reactancefläche (Oszillometrie)",C(179)],["BDR","Bronchodilatator-Response",C(167)],["CAAT","Symptomfragebogen (Chronic Airway Assessment Test)",S(56)],["DLCO","Diffusionskapazität für CO = Transferfaktor TLCO",C(151)],["ERV","exspiratorisches Reservevolumen",C(116)],["FEF25","Fluss nach Ausatmung von 25 % der FVC (FEF50, FEF75 analog)",C(118)],["FEV1","in der ersten Sekunde forciert ausgeatmetes Volumen",C(117)],["FeNO","Stickstoffmonoxid in der Ausatemluft, Hinweis auf Typ-2-Entzündung",S(21)],["FRC","funktionelle Residualkapazität, Volumen in der Atemruhelage",C(141)],["FVC","forcierte Vitalkapazität",C(116)],["GLI","Global Lung Initiative (Referenzwerte)",C(121)],["GOLD","internationale COPD-Empfehlung, Schweregrade 1–4",S(26)],["ICS","inhalative Kortikosteroide",S(61)],["IC","inspiratorische Kapazität (FRC bis TLC)",C(121)],["IRV","inspiratorisches Reservevolumen",C(116)],["IVC","inspiratorische Vitalkapazität",C(115)],["KCO","Transferkoeffizient = DLCO/VA",C(154)],["LLN","untere Normgrenze, 5. Perzentile, z = −1,645",C(122)],["MEF","alte Bezeichnung, umgekehrt gezählt (FEF75 = MEF25)",C(118)],["mMRC","Dyspnoe-Skala",S(56)],["Obstruktion","obstruktive Ventilationsstörung: FEV1/FVC unter der unteren Normgrenze",C(125)],["Perzentile","Anteil der Gesunden, die unter einem Wert liegen. 5. Perzentile = untere Normgrenze",C(122)],["Restriktion","restriktive Ventilationsstörung: TLC unter der unteren Normgrenze",C(130)],["Shutter","Klappe, die den Atemweg kurz verschließt",C(140)],["sRtot","totaler spezifischer Atemwegswiderstand: Gerade durch die äußersten Punkte der Bodyschleife",C(139)],["TGV","thorakales Gasvolumen, entspricht der Lungengröße zum Messzeitpunkt",C(138)],["Tiffeneau-Index","FEV1 in Prozent der Vitalkapazität (FEV1/FVC)",C(117)],["Verschiebevolumen","Volumen, um das das Gas in der Lunge beim Atmen komprimiert und dekomprimiert wird (ΔVpleth)",C(147)],["NSP","unspezifisches Muster: FVC und/oder FEV1 vermindert, Quotient normal, TLC normal oder erhöht",C(127)],["PD","Provokationsdosis im Methacholintest (kumulativ)",C(158)],["PEF","exspiratorischer Spitzenfluss",C(117)],["PRISm","Preserved Ratio Impaired Spirometry",S(22)],["Raw","Atemwegswiderstand (Reff, Rtot)",C(142)],["Reff","effektiver Atemwegswiderstand",C(142)],["RV","Residualvolumen",C(143)],["sRaw","spezifischer Atemwegswiderstand (Widerstand und Volumen zusammen)",C(138)],["sReff","effektiver spezifischer Atemwegswiderstand",C(139)],["TLC","totale Lungenkapazität",C(143)],["TLCO","Transferfaktor für CO",C(151)],["ULN","obere Normgrenze",C(167)],["VA","Alveolarvolumen",C(152)],["VC","Vitalkapazität",C(115)],["VCD","vocal cord dysfunction, Fehlfunktion der Stimmbänder",C(126)],["VT","Atemzugvolumen",C(116)],["z-Score","Abweichung vom Soll in Standardabweichungen",C(122)]
+];
+const GL=GL0.slice().sort((a,b)=>a[0].localeCompare(b[0],"de",{sensitivity:"base"}));
+add("Glossar","Glossar",`<h2>Glossar</h2><input type="search" id="glQ" placeholder="Suchen …"><dl class="gl" id="glL"></dl>`,initGl);
+add("Glossar","Quellen",`<h2>Quellen</h2>
+<ol>
+<li>Criée CP, Smith HJ, Preisser AM et al. Aktuelle Empfehlungen zur Lungenfunktionsdiagnostik. Atemwegs- und Lungenkrankheiten 2024; 50: 111–184. DOI 10.5414/ATX02776. Seitenangaben = Journalseiten. Aktualisiert die Empfehlungen von 2015 ${C(112)}.</li>
+<li>Kahnert K et al. S2k-Leitlinie Fachärztliche Diagnostik und Therapie der COPD 2026 (DGP). Pneumologie, online 27.10.2026. Seitenangaben = Seiten der PDF-Datei.</li>
+<li>Herold G. Innere Medizin 2018, S. 330–335 (Grundlagen).</li>
+<li>Deutsche Atemwegsliga: Foliensatz „Empfehlungen zur Ganzkörperplethysmografie“, Stand 09/2024. Eine Kurzfassung des Kapitels Ganzkörperplethysmographie aus Criée 2024 mit denselben Abbildungen und Tabellen, ohne eigene Empfehlungen. Hier nur als Vorlage für die Zeichnungen genutzt. Belegt wird immer mit dem Originalartikel. Kleine Abweichung: Bei der TLC (mittelschwer) steht auf der Folie „&lt; 70–50 %“, im Artikel „≤ 70 – 50 %“ ${C(144)}.</li>
+</ol>
+<p class="small">Eine Asthma-Leitlinie lag nicht im Volltext vor. Asthma-Kriterien stehen hier nur so, wie Criée 2024 und die S2k COPD sie nennen. GOLD wird nur so wiedergegeben, wie die S2k es zitiert.</p>`);
+
+/* ================= GRAFIK-FUNKTIONEN ================= */
+
+/* Fluss-Volumen */
+const FV={
+ normal:{n:"Normal",fvc:5,pef:10,conc:1,t:"Rascher Anstieg zum PEF, dann fast gerader Abfall bis zur FVC."},
+ leicht:{n:"Leichte Obstruktion",fvc:4.9,pef:8,conc:1.9,t:"„Typische Innenkrümmung der Ausatmungskurve. PEF meist niedrig. FVC häufig normal.“ (z. B. Asthma, COPD)",p:125},
+ deut:{n:"Deutliche Obstruktion",fvc:4.4,pef:6,conc:2.8,t:"„Typische Innenkrümmung. PEF meist deutlich erniedrigt. Evtl. mit erniedrigter FVC“",p:125},
+ koll:{n:"Emphysem / Kollaps",fvc:3.6,pef:5,knee:1,t:"„Knickbildung der Ausatmungskurve. FVC und PEF deutlich erniedrigt.“ (schwere Obstruktion, Atemwegskollaps)",p:126},
+ restr:{n:"Restriktion (Lunge)",fvc:3,pef:7,convex:1,t:"„Form der Flussvolumenkurve weitgehend erhalten. FVC und PEF erniedrigt.“ Bei pulmonaler Restriktion (steife Lunge) eher nach außen gewölbt "+C(130),p:126},
+ klein:{n:"Restriktion (außerhalb)",fvc:3.4,pef:6.8,conc:1,small:1,t:"Extrapulmonale Restriktion, z. B. Muskelschwäche oder Thoraxdeformität: Die Kurve ist kleiner und nicht verformt.",p:130},
+ mixed:{n:"Kombiniert",fvc:3.1,pef:4.8,conc:2.3,t:"Kombinierte Störung: Kurve klein und nach innen gekrümmt. Die Form ist hier vereinfacht. Ob eine Restriktion vorliegt, zeigt erst die TLC "+M(),p:130},
+ vext:{n:"Stenose außerhalb, beweglich",fvc:5,pef:10,conc:1,pi:1,t:"„Plateau in der Einatmungskurve. Form der Ausatmungskurve oft erhalten.“ (variable extrathorakale Stenose, z. B. Stimmbandlähmung)",p:126},
+ vint:{n:"Stenose innerhalb, beweglich",fvc:5,pef:10,conc:1,pe:1,t:"„Plateau in der Ausatmungskurve. Form der Einatmungskurve oft erhalten.“ (variable intrathorakale Stenose, z. B. Tracheomalazie)",p:126},
+ fix:{n:"VCD",fvc:4.6,pef:7,conc:1.7,para:1,t:"„Forcierte Aus- und Einatmung in Form eines Parallelogramms mit Innenkrümmung.“ (extrathorakale Stenose, z. B. VCD = Fehlfunktion der Stimmbänder)",p:126}
+};
+/* ================= REALISTISCHE GRAFIKEN ================= */
+const GC={grid:"rgba(120,140,170,.22)",ax:"#5a6a80",curve:"#0b3d91",soll:"rgba(120,130,150,.28)",red:"#d0342c",pre:"#0b3d91",post:"#1f8f4e"};
+const wob=(x,a)=>a*(Math.sin(x*13.1)*.6+Math.sin(x*29.7+1.3)*.3+Math.sin(x*53.3+.4)*.1);
+function smooth(pts,closed){
+ const p=closed?[pts[pts.length-1],...pts,pts[0],pts[1]]:[pts[0],...pts,pts[pts.length-1]];
+ let d="M"+p[1][0].toFixed(1)+","+p[1][1].toFixed(1);
+ for(let i=1;i<p.length-2;i++){const a=p[i-1],b=p[i],c=p[i+1],e=p[i+2];
+  d+="C"+(b[0]+(c[0]-a[0])/6).toFixed(1)+","+(b[1]+(c[1]-a[1])/6).toFixed(1)+" "+(c[0]-(e[0]-b[0])/6).toFixed(1)+","+(c[1]-(e[1]-b[1])/6).toFixed(1)+" "+c[0].toFixed(1)+","+c[1].toFixed(1)}
+ return d+(closed?"Z":"")}
+function axes(s,o){
+ s.style.background="#f4f7fb";s.style.borderRadius="10px";
+ const X=v=>o.L+(v-o.xmin)/(o.xmax-o.xmin)*(o.R-o.L),Y=v=>o.B-(v-o.ymin)/(o.ymax-o.ymin)*(o.B-o.T);
+ mk(s,"rect",{x:o.L,y:o.T,width:o.R-o.L,height:o.B-o.T,fill:"#fff",stroke:"#c9d3e0"});
+ for(let v=Math.ceil(o.xmin/o.xs)*o.xs;v<=o.xmax+1e-9;v+=o.xs)mk(s,"line",{x1:X(v),x2:X(v),y1:o.T,y2:o.B,stroke:GC.grid});
+ for(let v=Math.ceil(o.ymin/o.ys)*o.ys;v<=o.ymax+1e-9;v+=o.ys)mk(s,"line",{x1:o.L,x2:o.R,y1:Y(v),y2:Y(v),stroke:GC.grid});
+ const x0=o.xmin<=0&&o.xmax>=0?X(0):o.L,y0=o.ymin<=0&&o.ymax>=0?Y(0):o.B;
+ mk(s,"line",{x1:o.L,x2:o.R,y1:y0,y2:y0,stroke:GC.ax,"stroke-width":1.2});mk(s,"line",{x1:x0,x2:x0,y1:o.T,y2:o.B,stroke:GC.ax,"stroke-width":1.2});
+ const fs=o.fs||10.5;
+ for(let v=Math.ceil(o.xmin/o.xs)*o.xs;v<=o.xmax+1e-9;v+=o.xs){if(Math.abs(v)<1e-9&&o.xmin<0)continue;mk(s,"text",{x:X(v),y:y0+fs+2,"font-size":fs,fill:GC.ax,"text-anchor":"middle"},String(+v.toFixed(2)).replace("-","−").replace(".",","))}
+ for(let v=Math.ceil(o.ymin/o.ys)*o.ys;v<=o.ymax+1e-9;v+=o.ys){if(Math.abs(v)<1e-9)continue;mk(s,"text",{x:x0-4,y:Y(v)+4,"font-size":fs,fill:GC.ax,"text-anchor":"end"},String(+(o.neg?v:Math.abs(v)).toFixed(2)).replace("-","−").replace(".",","))}
+ if(o.xl)mk(s,"text",{x:o.R-3,y:(o.xlTop?o.T+fs+2:y0-5),"font-size":fs,fill:GC.ax,"text-anchor":"end"},o.xl);
+ if(o.yl)mk(s,"text",{x:x0+5,y:o.T+fs+1,"font-size":fs,fill:GC.ax},o.yl);
+ if(o.title)mk(s,"text",{x:o.L,y:o.T-5,"font-size":11.5,"font-weight":700,fill:"#24405f"},o.title);
+ return{X,Y}}
+const P=(XY,pts)=>pts.map(p=>[XY.X(p[0]),XY.Y(p[1])]);
+const softmin=(a,b,k)=>-Math.log(Math.exp(-k*a)+Math.exp(-k*b))/k;
+
+/* Fluss-Volumen */
+function fvPts(c,seed){
+ const sd=seed||0,FVC=c.fvc,PEF=c.pef,xp=c.convex?.36:c.small?.42:.48,ex=[],ins=[];
+ for(let i=0;i<=90;i++){const x=FVC*i/90;let f;
+  if(x<xp)f=PEF*(1-Math.pow(1-x/xp,2.4));else{const u=(x-xp)/(FVC-xp);
+   if(c.knee)f=PEF*(.6*Math.exp(-u/.06)+.4*Math.pow(1-u,1.45));
+   else if(c.convex)f=PEF*(1-Math.pow(u,1.7));
+   else f=PEF*Math.pow(1-u,c.conc||1.12)*(1+.05*Math.sin(Math.PI*u));
+   f*=1-Math.exp(-(1-u)*14)*.0;}
+  const tail=Math.min(1,(FVC-x)/(FVC*.06));f*=.25+.75*Math.pow(tail,.5)*1;if(x>=FVC*.999)f=0;
+  if(c.pe)f=softmin(f,c.peL||3.4,3);f+=wob(x+sd,.06*PEF/10);ex.push([x,Math.max(0,f)])}
+ const PIF=c.pif||Math.max(2.5,Math.min(6.8,1.5*FVC+1.2));
+ for(let i=0;i<=70;i++){const u=i/70,x=FVC*(1-u);let f=-PIF*Math.pow(Math.sin(Math.PI*u),c.ishape||.8)*(1-.18*u);
+  if(c.para)f=-PIF*Math.pow(Math.min(1,u/.14),.7)*Math.pow(1-.8*u,1.3)*Math.min(1,(1-u)/.05);if(c.pi)f=-softmin(-f,3.2,3);f+=wob(x+sd+5,.05);ins.push([x,Math.min(0,f)])}
+ return{ex,ins}}
+function drawFV(s,c,post,sol){
+ s.innerHTML="";const XY=axes(s,{L:30,R:332,T:20,B:236,xmin:0,xmax:6,ymin:-8,ymax:14,xs:1,ys:2,xl:"Volumen [L]",yl:"Fluss [L/s]",title:"Fluss-Volumen-Kurve",xlTop:true});
+ const n=fvPts(sol?{...FV.normal,fvc:sol[0],pef:sol[1]}:FV.normal,3);
+ mk(s,"path",{d:smooth(P(XY,[...n.ex,...n.ins]),true),fill:"rgba(120,150,200,.15)",stroke:"#8494ad","stroke-width":1,"stroke-dasharray":"4 3"});
+ mk(s,"text",{x:XY.X(.1),y:XY.Y(-7.2),"font-size":10,fill:"#6b7890"},"gestrichelt: Soll");
+ const pl=(pts,col,w)=>mk(s,"path",{d:smooth(P(XY,pts)),fill:"none",stroke:col,"stroke-width":w||2,"stroke-linejoin":"round"});
+ if(post){const q=fvPts(post,2);pl(q.ex,GC.post);pl(q.ins,GC.post)}
+ const p2=fvPts(c,7);pl(p2.ex,"rgba(11,61,145,.3)",1);
+ const p=fvPts(c);pl(p.ex,GC.pre);pl(p.ins,GC.pre);
+ const pm=Math.max(...p.ex.map(q=>q[1])),pk=p.ex.find(q=>q[1]>=.96*pm);mk(s,"rect",{x:XY.X(pk[0])-3,y:XY.Y(pk[1])-3,width:6,height:6,fill:"none",stroke:GC.red,"stroke-width":1.5});
+ mk(s,"text",{x:XY.X(pk[0])+6,y:XY.Y(pk[1])-3,"font-size":11,"font-weight":700,fill:GC.red},"PEF");
+ mk(s,"text",{x:XY.X(5.95),y:XY.Y(-7.2),"font-size":10,fill:GC.ax,"text-anchor":"end"},"oben Ex, unten In");
+}
+function drawVT(s,fvc,ratio,post){
+ s.innerHTML="";const A=axes(s,{L:30,R:332,T:20,B:150,xmin:0,xmax:8,ymin:0,ymax:6,xs:1,ys:1,xl:"Zeit [s]",yl:"Volumen [L]",title:"Volumen-Zeit-Kurve"});
+ const one=(F,r,col)=>{const tau=-1/Math.log(1-r),vt=[];for(let i=0;i<=80;i++){const t=8*i/80;vt.push([t,F*(1-Math.exp(-t/tau))])}mk(s,"path",{d:smooth(P(A,vt)),fill:"none",stroke:col,"stroke-width":2});
+  mk(s,"line",{x1:A.X(1),x2:A.X(1),y1:A.Y(0),y2:A.Y(F*r),stroke:col,"stroke-dasharray":"3 2"});mk(s,"circle",{cx:A.X(1),cy:A.Y(F*r),r:3,fill:col})};
+ if(post)one(post[0],post[1],GC.post);one(fvc,ratio,GC.pre);
+ mk(s,"text",{x:A.X(1)+5,y:A.Y(fvc*ratio)+14,"font-size":11,"font-weight":700,fill:GC.red},"FEV1");
+ mk(s,"text",{x:A.X(7.8),y:A.Y(fvc)-5,"font-size":11,"font-weight":700,fill:"#1f8f4e","text-anchor":"end"},"FVC");
+}
+function drawFVann(s){
+ s.innerHTML="";
+ const A=axes(s,{L:26,R:150,T:20,B:226,xmin:0,xmax:6,ymin:0,ymax:5.5,xs:2,ys:1,xl:"Zeit [s]",yl:"Volumen [L]",title:"Volumen-Zeit",xlTop:true});
+ const FVC=5,r=.8,tau=-1/Math.log(1-r),vt=[];for(let i=0;i<=60;i++){const t=6*i/60;vt.push([t,FVC*(1-Math.exp(-t/tau))])}
+ mk(s,"path",{d:smooth(P(A,vt)),fill:"none",stroke:GC.curve,"stroke-width":2});
+ mk(s,"line",{x1:A.X(1),x2:A.X(1),y1:A.Y(0),y2:A.Y(FVC*r),stroke:GC.red,"stroke-dasharray":"3 2"});mk(s,"line",{x1:A.X(0),x2:A.X(1),y1:A.Y(FVC*r),y2:A.Y(FVC*r),stroke:GC.red,"stroke-dasharray":"3 2"});
+ mk(s,"text",{x:A.X(1.2),y:A.Y(FVC*r)+14,"font-size":11,"font-weight":700,fill:GC.red},"FEV1");
+ mk(s,"line",{x1:A.X(0),x2:A.X(6),y1:A.Y(FVC),y2:A.Y(FVC),stroke:"#1f8f4e","stroke-dasharray":"3 2"});mk(s,"text",{x:A.X(3.5),y:A.Y(FVC)+14,"font-size":11,"font-weight":700,fill:"#1f8f4e"},"FVC");
+ const B=axes(s,{L:180,R:334,T:20,B:226,xmin:0,xmax:5.5,ymin:-8,ymax:12,xs:1,ys:4,xl:"Vol. [L]",yl:"Fluss [L/s]",title:"Fluss-Volumen",xlTop:true});
+ const p=fvPts(FV.normal);mk(s,"path",{d:smooth(P(B,p.ex)),fill:"none",stroke:GC.curve,"stroke-width":2});mk(s,"path",{d:smooth(P(B,p.ins)),fill:"none",stroke:GC.curve,"stroke-width":2});
+ const at=x=>{let b=p.ex[0];for(const q of p.ex)if(Math.abs(q[0]-x)<Math.abs(b[0]-x))b=q;return b};
+ const lab=(x,t,c)=>{const q=at(x);mk(s,"line",{x1:B.X(0),x2:B.X(q[0]),y1:B.Y(q[1]),y2:B.Y(q[1]),stroke:c,"stroke-width":1,"stroke-dasharray":"2 2"});mk(s,"circle",{cx:B.X(q[0]),cy:B.Y(q[1]),r:3,fill:c});mk(s,"text",{x:B.X(q[0])+5,y:B.Y(q[1])-4,"font-size":10.5,"font-weight":700,fill:c},t)};
+ const pk=p.ex.reduce((a,b)=>b[1]>a[1]?b:a);lab(pk[0],"PEF",GC.red);lab(1.25,"FEF25","#c86400");lab(2.5,"FEF50","#c86400");lab(3.75,"FEF75","#c86400");
+ mk(s,"text",{x:B.X(5),y:B.Y(0)-6,"font-size":11,"font-weight":700,fill:"#1f8f4e","text-anchor":"middle"},"FVC");
+}
+
+/* Bodyschleife */
+const LOOP={K1:{sR:.8},K2:{type:"K2",sR:2.2},K3:{type:"K3",sR:1.4},K4:{type:"K4",sR:.8},K5:{type:"K5",sR:2}};
+function loopData(L,j){
+ j=j||{a:1,b:0,c:1,p:0};const sR=(L.sR||1)*j.a,pts=[];
+ for(let i=0;i<=96;i++){const t=2*Math.PI*i/96,s=Math.sin(t+j.p*.05*Math.sin(t)),ins=t<=Math.PI;let V=1.5*s*j.c,dv;
+  const ex=ins?0:(t-Math.PI)/Math.PI;
+  if(L.type==="K5"){const Vr=V;V=V>0?softmin(V,1.0,6):-softmin(-V,.95,6);dv=sR*Vr*10+2*Math.cos(t)}
+  else if(L.type==="K4"){const u=i/96,K=[[-6,0],[11,1.5],[4,0],[1,-1.7],[-6,0]],T=[0,.36,.5,.66,1];let n=0;while(n<3&&u>T[n+1])n++;const w=(u-T[n])/(T[n+1]-T[n]);dv=(K[n][0]+(K[n+1][0]-K[n][0])*w)*j.a;V=(K[n][1]+(K[n+1][1]-K[n][1])*w)*j.c}
+  else{dv=sR*V*10+(1+sR*1.2)*Math.cos(t);
+   if(L.type==="K2")dv*=1+.08*Math.pow(Math.abs(V)/1.5,3);
+   if(L.type==="K3"&&!ins)dv-=55*Math.pow(Math.max(1,sR/1.4),.6)*Math.pow(Math.sin(Math.PI*ex),.7)*Math.pow(ex,3);
+   if(!L.type&&!ins&&sR>1.2)dv-=(sR-1.2)*12*Math.pow(Math.sin(Math.PI*ex),.7)*Math.pow(ex,3);}
+  pts.push([dv+j.b+wob(t+j.p,.4),V+wob(t*1.7+j.p,.015)])}
+ return pts}
+function drawLoop(s,L,opt){
+ opt=opt||{};s.innerHTML="";const raw0=loopData(L),mx0=Math.max(...raw0.map(q=>Math.abs(q[0]))),xm=opt.xm||[40,60,80,120].find(m=>mx0<m-2.5)||160;const XY=axes(s,{L:30,R:332,T:20,B:240,xmin:-xm,xmax:xm,ymin:-2,ymax:2,xs:xm/2,ys:1,xl:"ΔVpleth [mL]",yl:"V′ [L/s]",neg:true,title:opt.title||"Bodyschleife"});
+ mk(s,"text",{x:XY.X(-.95*xm),y:XY.Y(1.75),"font-size":11,fill:GC.ax},"In ▲");mk(s,"text",{x:XY.X(.68*xm),y:XY.Y(-1.65),"font-size":11,fill:GC.ax},"Ex ▼");
+ const cl=pts=>pts.map(q=>[Math.max(-xm+1,Math.min(xm-1,q[0])),q[1]]);
+ const J=[{a:.95,b:-1.2,c:.96,p:1},{a:1.06,b:.9,c:1.03,p:2},{a:.99,b:.4,c:.93,p:3},{a:1.03,b:-.5,c:1.05,p:4}];
+ if(!opt.single)J.forEach(j=>mk(s,"path",{d:smooth(P(XY,cl(loopData(L,j))),true),fill:"none",stroke:"rgba(80,100,130,.38)","stroke-width":1}));
+ const pts=cl(loopData(L));
+ if(opt.sectors){const k=.8*10,k2=(L.sR||1)*10;
+  mk(s,"path",{d:`M${XY.X(0)},${XY.Y(0)} L${XY.X(k*1.8)},${XY.Y(1.8)} L${XY.X(k2*1.8*.6+k*1.8*.4)},${XY.Y(1.8)} Z`,fill:"rgba(208,52,44,.25)"});
+  mk(s,"path",{d:`M${XY.X(0)},${XY.Y(0)} L${XY.X(k2*1.8*.6+k*1.8*.4)},${XY.Y(1.8)} L${XY.X(Math.min(xm-1,k2*1.8))},${XY.Y(1.8)} Z`,fill:"rgba(10,132,255,.25)"});
+  mk(s,"path",{d:`M${XY.X(0)},${XY.Y(0)} L${XY.X(-k*1.8)},${XY.Y(-1.8)} L${XY.X(-(k2*1.8*.6+k*1.8*.4))},${XY.Y(-1.8)} Z`,fill:"rgba(208,52,44,.25)"});
+  mk(s,"path",{d:`M${XY.X(0)},${XY.Y(0)} L${XY.X(-(k2*1.8*.6+k*1.8*.4))},${XY.Y(-1.8)} L${XY.X(-Math.min(xm-1,k2*1.8))},${XY.Y(-1.8)} Z`,fill:"rgba(10,132,255,.25)"});
+  mk(s,"text",{x:XY.X(k*1.8)+4,y:XY.Y(1.8)+14,"font-size":12,"font-weight":800,fill:"#d0342c"},"Raw");
+  mk(s,"text",{x:XY.X(Math.min(xm-1,k2*1.8))-4,y:XY.Y(1.8)+14,"font-size":12,"font-weight":800,fill:"#0a64c8","text-anchor":"end"},"TGV");
+  mk(s,"line",{x1:XY.X(-k*1.8),y1:XY.Y(-1.8),x2:XY.X(k*1.8),y2:XY.Y(1.8),stroke:"#888","stroke-dasharray":"5 4"})}
+ if(opt.post)mk(s,"path",{d:smooth(P(XY,cl(loopData(opt.post))),true),fill:"none",stroke:GC.post,"stroke-width":2.2});
+ if(opt.hatch){mk(s,"defs",{}).innerHTML='<pattern id="ht'+s.id+'" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#555" stroke-width="1"/></pattern>'}
+ mk(s,"path",{d:smooth(P(XY,pts),true),fill:opt.hatch?"url(#ht"+s.id+")":"rgba(70,150,210,.18)",stroke:GC.curve,"stroke-width":2.2});
+ [10,58].forEach(i=>{const a=P(XY,[pts[i]])[0],b=P(XY,[pts[i+3]])[0],an=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI;mk(s,"path",{d:"M-6,-4 L3,0 L-6,4 Z",transform:`translate(${b[0].toFixed(1)},${b[1].toFixed(1)}) rotate(${an.toFixed(0)})`,fill:GC.curve})});
+ if(opt.lines||(!L.type&&!opt.sectors)){let k=(L.sR||1)*10;if(L.type){let a=0,b=0;pts.forEach(q=>{a+=q[0]*q[1];b+=q[1]*q[1]});k=a/b;}const e=Math.min(1.9,(xm-1)/k);mk(s,"line",{x1:XY.X(-k*e),y1:XY.Y(-e),x2:XY.X(k*e),y2:XY.Y(e),stroke:"#333","stroke-dasharray":"6 4","stroke-width":1.3});
+  mk(s,"text",{x:XY.X(k*e*.6)+12,y:XY.Y(e*.6)+16,"font-size":11,"font-weight":700,fill:"#333"},"sReff")}
+ if(opt.tot){const a=pts.reduce((m,q)=>q[0]>m[0]?q:m),b=pts.reduce((m,q)=>q[0]<m[0]?q:m);
+  mk(s,"line",{x1:XY.X(b[0]),y1:XY.Y(b[1]),x2:XY.X(a[0]),y2:XY.Y(a[1]),stroke:"#8a2be2","stroke-dasharray":"2 3","stroke-width":1.8});
+  [a,b].forEach(q=>mk(s,"circle",{cx:XY.X(q[0]),cy:XY.Y(q[1]),r:4,fill:"#8a2be2"}));mk(s,"text",{x:XY.X(-.97*xm),y:XY.Y(b[1])-11,"font-size":11,"font-weight":700,fill:"#8a2be2"},"sRtot")}
+}
+/* Verschlussdruckkurve */
+function drawClosure(s,FRC,title){
+ s.innerHTML="";const XY=axes(s,{L:30,R:332,T:20,B:214,xmin:-40,xmax:40,ymin:-3,ymax:3,xs:20,ys:1,xl:"ΔVpleth [mL]",yl:"ΔPA [kPa]",neg:true,title:title||"Verschlussdruckkurve"});
+ mk(s,"text",{x:XY.X(28),y:XY.Y(2.6),"font-size":11,fill:GC.ax},"Ex ▲");mk(s,"text",{x:XY.X(-38),y:XY.Y(-2.6),"font-size":11,fill:GC.ax},"In ▼");
+ const k=.3/FRC;
+ mk(s,"line",{x1:XY.X(-30),y1:XY.Y(3),x2:XY.X(30),y2:XY.Y(-3),stroke:"#999","stroke-dasharray":"5 4"});
+ [[.92,.15,1],[1.06,-.12,2],[1,0,3]].forEach((j,n)=>{const pts=[];for(let i=0;i<=48;i++){const t=2*Math.PI*i/48,dv=-Math.min(25,8*FRC)*Math.sin(t)*j[0];pts.push([dv+wob(t+j[2],.5),-dv*k*j[0]+.1*Math.cos(t)+j[1]])}
+  mk(s,"path",{d:smooth(P(XY,pts),true),fill:"none",stroke:n<2?"rgba(11,61,145,.45)":GC.curve,"stroke-width":n<2?1.2:2.2})});
+ mk(s,"text",{x:XY.X(-38),y:XY.Y(-1.8),"font-size":10,fill:"#6b7890"},"gestrichelt: FRC 3 L");
+}
+/* Ruheatmung */
+function drawRest(s){
+ s.innerHTML="";const XY=axes(s,{L:30,R:332,T:20,B:150,xmin:0,xmax:30,ymin:-.5,ymax:1.5,xs:5,ys:.5,xl:"Zeit [s]",yl:"Volumen [L]",neg:true,title:"Ruheatmung"});
+ const pts=[];for(let i=0;i<=300;i++){const t=30*i/300,a=Math.min(1,.55+t/14*.45);pts.push([t,.4+.4*a*(1-Math.cos(2*Math.PI*t/3.2))*.6+(t<6?.15*(1-t/6):0)])}
+ mk(s,"path",{d:smooth(P(XY,pts)),fill:"none",stroke:GC.curve,"stroke-width":2});
+ mk(s,"line",{x1:XY.X(0),x2:XY.X(30),y1:XY.Y(.4),y2:XY.Y(.4),stroke:GC.red,"stroke-dasharray":"6 4"});
+ mk(s,"text",{x:XY.X(14),y:XY.Y(.4)+14,"font-size":10.5,fill:GC.red},"FRC-Niveau bleibt stabil");
+}
+/* Untersuchungsschritte */
+function drawSteps(s){
+ s.innerHTML="";const XY=axes(s,{L:28,R:334,T:30,B:196,xmin:0,xmax:52,ymin:0,ymax:7,xs:10,ys:1,xl:"Zeit [s]",yl:"Volumen [L]",title:"Ablauf einer Bodyplethysmografie",xlTop:false});
+ const RV=1.7,FRC=3.1,TLC=6.4,pts=[];let t=0;const add=(dt,f)=>{const n=Math.max(4,Math.round(dt*6));for(let i=1;i<=n;i++){const u=i/n;pts.push([t+dt*u,f(u)])}t+=dt};
+ pts.push([0,FRC]);const marks={};
+ for(let b=0;b<5;b++)add(3,u=>FRC+.25*(1-Math.cos(2*Math.PI*u)));const seg1=pts.length;marks.a=[0,t];
+ for(let c=0;c<3;c++){add(2.6,u=>FRC+.25*(1-Math.cos(2*Math.PI*u)));add(1.6,u=>FRC+.03*Math.sin(6*Math.PI*u))}marks.b=[marks.a[1],t];
+ add(3,u=>FRC-(FRC-RV)*(.5-.5*Math.cos(Math.PI*u)));add(1.2,()=>RV);add(2.6,u=>RV+(TLC-RV)*(.5-.5*Math.cos(Math.PI*u)));add(1.2,u=>TLC-(TLC-FRC)*(.5-.5*Math.cos(Math.PI*u)));marks.c=[marks.b[1],t];
+ for(let b=0;b<2;b++)add(3,u=>FRC+.25*(1-Math.cos(2*Math.PI*u)));const tdoor=t;
+ add(1.8,u=>FRC+(TLC-FRC)*(.5-.5*Math.cos(Math.PI*u)));add(4,u=>RV+(TLC-RV)*Math.exp(-u*5));add(1.5,u=>RV+(FRC-RV)*(.5-.5*Math.cos(Math.PI*u)));marks.d=[tdoor,t];
+ const pp=P(XY,pts);
+ mk(s,"path",{d:smooth(pp.slice(0,seg1)),fill:"none",stroke:GC.red,"stroke-width":1.8});mk(s,"path",{d:smooth(pp.slice(seg1-1)),fill:"none",stroke:GC.curve,"stroke-width":1.8});
+ [["TLC",TLC],["FRC",FRC],["RV",RV]].forEach(q=>{mk(s,"line",{x1:XY.X(0),x2:XY.X(52),y1:XY.Y(q[1]),y2:XY.Y(q[1]),stroke:"#999","stroke-dasharray":"2 4"});mk(s,"text",{x:XY.X(51.5),y:XY.Y(q[1])-3,"font-size":10,fill:"#666","text-anchor":"end"},q[0])});
+ mk(s,"path",{d:`M${XY.X(tdoor)},${XY.Y(.2)} l0,-18 m-4,4 l4,-4 l4,4`,stroke:"#24405f",fill:"none","stroke-width":1.4});mk(s,"text",{x:XY.X(tdoor)-7,y:XY.Y(.2)-5,"font-size":9.5,fill:"#24405f","text-anchor":"end"},"Tür auf");
+ const lab={a:["1","Bodyschleifen"],b:["2","Verschluss bei FRC"],c:["3","verbundenes Manöver"],d:["4","forcierte Spirometrie"]};
+ Object.keys(lab).forEach((k,i)=>{const [a,b]=marks[k];const y=214+(i%2)*26;mk(s,"path",{d:`M${XY.X(a)+2},${y-6} l0,6 L${XY.X(b)-2},${y} l0,-6`,stroke:"#24405f",fill:"none"});
+  mk(s,"text",{x:k==="d"?XY.X(b):(XY.X(a)+XY.X(b))/2,y:y+12,"font-size":10,fill:"#24405f","text-anchor":k==="d"?"end":"middle"},lab[k][0]+" "+lab[k][1])});
+}
+/* TGV vs FRC */
+function drawTGV(s){
+ s.innerHTML="";const XY=axes(s,{L:30,R:332,T:20,B:170,xmin:0,xmax:12,ymin:2.4,ymax:4,xs:2,ys:.4,xl:"Zeit [s]",yl:"Volumen [L]",title:"TGV und FRC"});
+ const FRC=2.8,pts=[];for(let i=0;i<=40;i++){const t=4*i/40;pts.push([t,FRC+.25*(1-Math.cos(2*Math.PI*t/2))])}
+ for(let i=1;i<=12;i++)pts.push([4+.25*i/12,FRC+.12*i/12]);for(let i=1;i<=20;i++)pts.push([4.25+3.5*i/20,FRC+.12]);
+ for(let i=1;i<=40;i++){const t=7.75+4.25*i/40;pts.push([t,FRC+.12-.12*Math.min(1,i/8)+.25*(1-Math.cos(2*Math.PI*(t-7.75)/2))*Math.min(1,i/8)])}
+ mk(s,"path",{d:smooth(P(XY,pts)),fill:"none",stroke:GC.curve,"stroke-width":2});
+ mk(s,"line",{x1:XY.X(0),x2:XY.X(12),y1:XY.Y(FRC),y2:XY.Y(FRC),stroke:"#666","stroke-dasharray":"4 3"});mk(s,"text",{x:XY.X(.2),y:XY.Y(FRC)+13,"font-size":10.5,fill:"#333"},"FRCpleth");
+ mk(s,"line",{x1:XY.X(6),x2:XY.X(6),y1:XY.Y(FRC),y2:XY.Y(FRC+.12),stroke:GC.red,"stroke-width":2});mk(s,"text",{x:XY.X(6.2),y:XY.Y(FRC+.3),"font-size":10.5,"font-weight":700,fill:GC.red},"Vdiff");
+ mk(s,"line",{x1:XY.X(4.25),x2:XY.X(7.75),y1:XY.Y(FRC+.12),y2:XY.Y(FRC+.12),stroke:"#0a64c8","stroke-width":3});mk(s,"text",{x:XY.X(4.3),y:XY.Y(FRC+.12)-5,"font-size":10.5,"font-weight":700,fill:"#0a64c8"},"Verschluss: TGV");
+}
+/* Volumensäulen wie Abb. 8 */
+function drawVol(s,v,noRef,refv){
+ s.innerHTML="";const XY=axes(s,{L:34,R:332,T:20,B:282,xmin:0,xmax:1,ymin:0,ymax:140,xs:2,ys:25,yl:"Volumen [% Soll-TLC]",title:"Statische Lungenvolumina"});
+ const y=XY.Y;
+ const col=(x0,w,v,ref)=>{const blk=(a,b,c,l,tc)=>{mk(s,"rect",{x:x0,y:y(b),width:w,height:Math.max(0,y(a)-y(b)),fill:ref?"#e6e9ee":c,stroke:"#fff","stroke-width":1});if(b-a>8)mk(s,"text",{x:x0+w/2,y:(y(a)+y(b))/2+4,"text-anchor":"middle","font-size":10.5,"font-weight":700,fill:ref?"#888":(tc||"#fff")},l)};
+  blk(0,v.rv,"#2b5f8f","RV");blk(v.rv,v.frc,"#4a8fc7","ERV");blk(v.frc,v.vt,"#8cc3e8","VT","#163a5c");blk(v.vt,v.tlc,"#d6ebf8","IRV","#163a5c")};
+ if(!noRef){col(XY.X(.08),XY.X(.22)-XY.X(.08),refv||VB.VN,true);mk(s,"text",{x:XY.X(.15),y:294,"font-size":10,fill:"#888","text-anchor":"middle"},"Soll")}
+ const x0=XY.X(.3),w=XY.X(.5)-x0;col(x0,w,v);mk(s,"text",{x:x0+w/2,y:294,"font-size":10,fill:"#24405f","text-anchor":"middle","font-weight":700},"Patient");
+ const ln=(val,l,c,dy)=>{mk(s,"line",{x1:x0-6,x2:x0+w+10,y1:y(val),y2:y(val),stroke:c,"stroke-width":2});mk(s,"text",{x:x0+w+14,y:y(val)+4+(dy||0),"font-size":11,"font-weight":700,fill:c},l+" "+Math.round(val)+" %")};
+ ln(v.tlc,"TLC","#163a5c");ln(v.frc,"FRC","#c86400",v.tlc-v.frc<9?11:0);ln(v.rv,"RV","#2b5f8f",v.frc-v.rv<9?11:0);
+ mk(s,"text",{x:x0+w+14,y:y(v.rv)+20+(v.frc-v.rv<9?11:0),"font-size":10.5,fill:"#555"},"RV/TLC "+Math.round(v.rv/v.tlc*100)+" %");
+}
+/* Protokoll */
+function zbar(z,name){
+ const UPPER=["RV","RV/TLC","FRC","TLC"];
+ if(z===""||z==null)return"";const zv=parseFloat(String(z).replace("−","-").replace(",","."));if(isNaN(zv))return"";
+ const up=UPPER.includes(name);const X=v=>4+(v+5)/10*92;
+ const both=name==="TLC"||name==="FRC";const pa=both?(zv<-1.645||zv>1.645):(up?zv>1.645:zv<-1.645);
+ const gx=both?X(-1.645):(up?4:X(-1.645)),gw=both?X(1.645)-X(-1.645):(up?X(1.645)-4:96-X(-1.645));
+ return `<svg viewBox="0 0 100 16" style="width:58px;display:block"><rect x="4" y="5" width="92" height="6" fill="#dbe6f3"/><rect x="${gx}" y="5" width="${gw}" height="6" fill="#bfe3c8"/><line x1="${X(0)}" x2="${X(0)}" y1="2" y2="14" stroke="#7a8aa0"/><circle cx="${Math.max(6,Math.min(94,X(zv)))}" cy="8" r="4" fill="${pa?"#ff9500":"#30b158"}" stroke="#fff"/></svg>`}
+function protocol(c){
+ const num=t=>parseFloat(String(t).replace(",",".").replace("−","-").replace("+",""));
+ const f2=x=>x.toFixed(2).replace(".",",");
+ const UP=["RV","RV/TLC"];
+ const CV={FEV1:.13,FVC:.13,PEF:.15,TLC:.11,FRC:.15,RV:.22,TLCO:.15};
+ const rows=c.tab.map(r=>{const ist=num(r[1]),pct=num(r[2]),z=num(r[3]);let soll="",lim="";
+  const hi=r[0]==="RV/TLC"||((r[0]==="FRC"||r[0]==="TLC"||r[0]==="RV")&&z>=0);
+  if(r[0]==="FEV1/FVC"&&!isNaN(z)){const so=ist-z*.07;soll=f2(so);lim="≥ "+f2(so-1.645*.07)}
+  else if(!isNaN(ist)&&!isNaN(pct)&&!/%/.test(r[1])&&!/kPa/.test(r[1])){const so=ist/(pct/100);soll=f2(so);
+   const sd=(!isNaN(z)&&Math.abs(z)>=.5)?Math.abs((ist-so)/z):(CV[r[0]]?so*CV[r[0]]:NaN);
+   if(!isNaN(sd)&&r[0]!=="PEF")lim=(hi?"≤ ":"≥ ")+f2(hi?so+1.645*sd:so-1.645*sd)}
+  return `<tr><td><b>${r[0]}</b></td><td>${soll}</td><td>${lim}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]?`<span style="font-size:10.5px">${r[3]}</span>${zbar(r[3],r[0])}`:""}</td></tr>`}).join("");
+ const bd=c.bd?`<p style="margin:8px 0 2px;font-size:11.5px;font-weight:800;color:#1f8f4e">NACH BRONCHODILATATOR</p><table style="font-size:11.5px;background:#fff;border-radius:8px"><tr><th>Param.</th><th>Ist</th><th>% Soll / z</th></tr>${c.bd.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]||""}</td></tr>`).join("")}</table>`:"";
+ return `<div style="background:#eef4fb;color:#1c1c1e;border-radius:12px;padding:8px"><p style="margin:0 0 4px;font-size:12px;font-weight:800;color:#24405f;letter-spacing:.03em">LUNGENFUNKTIONSPROTOKOLL</p>
+ <table style="font-size:11px;background:#fff;border-radius:8px;width:100%"><tr><th>Param.</th><th>Soll</th><th>Norm</th><th>Ist</th><th>% Soll</th><th>z</th></tr>${rows}</table>${bd}
+ <p class="small" style="margin:6px 0 0;color:#4a5566">Aufbau angelehnt an Criée Abb. 7 ${C(124)}: grün Normbereich, orange pathologisch. Alle Werte, z-Scores und Grenzwerte sind <b>fiktiv</b>, nicht mit GLI-Gleichungen berechnet. Spalte „Norm“: „≥“ ist die untere Normgrenze (LLN), „≤“ die obere (ULN). Sie ist aus Soll und z zurückgerechnet, bei z nahe 0 mit einer angenommenen Streuung. TLCO in mmol·min⁻¹·kPa⁻¹.</p></div>`}
+
+function drawSchema(s){
+ const st=[["1","Qualität","Messung verwertbar?"],["2","Obstruktion?","FEV1/FVC unter LLN?"],["3","Volumina","TLC klein? RV erhöht?"],["4","Widerstand","sReff, Raw, Schleifenform"],["5","Gasaustausch","TLCO, KCO"],["6","Reversibilität","Was ändert der Bronchodilatator?"]];
+ const col=["#8e8e93","#0a84ff","#5e5ce6","#ff9500","#30b0c7","#30b158"];
+ st.forEach((x,i)=>{const y=6+i*70;mk(s,"rect",{x:10,y,width:320,height:56,rx:14,fill:css("--card"),stroke:col[i],"stroke-width":2});
+  mk(s,"circle",{cx:38,cy:y+28,r:16,fill:col[i]});mk(s,"text",{x:38,y:y+34,"text-anchor":"middle","font-size":16,"font-weight":700,fill:"#fff"},x[0]);
+  mk(s,"text",{x:64,y:y+24,"font-size":15,"font-weight":700,fill:css("--txt")},x[1]);mk(s,"text",{x:64,y:y+43,"font-size":13,fill:css("--sub")},x[2]);
+  if(i<5)mk(s,"path",{d:`M170 ${y+57} l0 11 m-5 -5 l5 5 l5 -5`,stroke:css("--sub"),fill:"none","stroke-width":1.5})});
+ mk(s,"text",{x:170,y:428,"text-anchor":"middle","font-size":13,"font-weight":700,fill:css("--txt")},"→ Befundsatz");
+}
+function initFV(){
+ const seg=$("fvPre");let cfg={...FV.normal};
+ Object.keys(FV).forEach(k=>{const b=document.createElement("button");b.textContent=FV[k].n;b.onclick=()=>{[...seg.children].forEach(x=>x.classList.remove("on"));b.classList.add("on");cfg={...FV[k]};$("fvObs").value=0;$("fvObsO").textContent="aus";draw()};seg.appendChild(b)});
+ seg.children[0].classList.add("on");
+ $("fvObs").oninput=()=>{const o=$("fvObs").value/100;[...seg.children].forEach(x=>x.classList.remove("on"));cfg={n:"frei",fvc:5-1.3*o*o,pef:10*(1-.55*o),conc:1+2.6*o,t:"Mit zunehmender Obstruktion wird die Ausatmungskurve konkaver, der PEF sinkt, später auch die FVC "+H(332)+" "+C(125)};$("fvObsO").textContent=Math.round(o*100)+" %";draw()};
+ function draw(){drawFV($("fvSvg"),cfg);$("fvOut").innerHTML=cfg.t+(cfg.p?" "+C(cfg.p):"")}
+ draw();
+}
+/* z */
+function Phi(z){const t=1/(1+.2316419*Math.abs(z)),d=.3989423*Math.exp(-z*z/2),p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-p:p}
+function bell(s,X,Y,from,to,fill,stroke){let d="M"+X(from)+","+Y(0);for(let v=from;v<=to+1e-9;v+=.05)d+="L"+X(v).toFixed(1)+","+Y(Math.exp(-v*v/2)/Math.sqrt(2*Math.PI)).toFixed(1);d+="L"+X(to)+","+Y(0)+"Z";mk(s,"path",{d,fill,stroke:stroke||"none","stroke-width":1.5})}
+function initZ(){
+ const draw=()=>{const z=$("zS").value/10;$("zSO").textContent=fmt(z);
+  const s=$("zSvg");s.innerHTML="";const X=v=>170+v*45,Y=d=>165-d*330;
+  bell(s,X,Y,-3.6,3.6,"rgba(10,132,255,.12)",css("--blue"));bell(s,X,Y,-3.6,-1.645,"rgba(255,59,48,.3)");
+  mk(s,"line",{x1:X(-1.645),x2:X(-1.645),y1:20,y2:Y(0),stroke:css("--red"),"stroke-dasharray":"4 3"});
+  mk(s,"text",{x:X(-1.645)-4,y:30,"font-size":11,fill:css("--red"),"text-anchor":"end"},"LLN −1,645");
+  mk(s,"line",{x1:X(z),x2:X(z),y1:40,y2:Y(0),stroke:css("--txt"),"stroke-width":2.5});mk(s,"circle",{cx:X(z),cy:40,r:5,fill:css("--txt")});
+  mk(s,"line",{x1:X(-3.6),x2:X(3.6),y1:Y(0),y2:Y(0),class:"ax"});
+  [-3,-2,-1,0,1,2,3].forEach(v=>mk(s,"text",{x:X(v),y:182,"font-size":10,fill:css("--sub"),"text-anchor":"middle"},v));
+  const cl=z>=-1.645?`<span class="pill ok">normal</span>`:z>=-2.5?`<span class="pill warn">leicht</span>`:z>=-4?`<span class="pill bad">mittelschwer</span>`:`<span class="pill bad">schwer</span>`;
+  $("zOut").innerHTML=`z = <b>${fmt(z)}</b>: ${fmt(Phi(z)*100,1)} % der Gesunden liegen noch tiefer. Diese Stufen gelten für FEV1 (bei Obstruktion) bzw. FVC (bei Restriktion): ${cl} ${C(131)}`;};
+ $("zS").oninput=draw;draw();
+}
+function initPZ(){
+ let age="25";const btns=[...$("pzPre").children];
+ btns.forEach(b=>b.onclick=()=>{btns.forEach(x=>x.classList.remove("on"));b.classList.add("on");age=b.dataset.a;draw()});
+ function draw(){const s=$("pzSvg");s.innerHTML="";const sd=age==="25"?10:18;const X=p=>20+(p-30)*3.0,Yf=d=>140-d*2600;
+  let d="M"+X(30)+","+Yf(0);for(let p=30;p<=130;p+=1){const z=(p-100)/sd;d+="L"+X(p)+","+Yf(Math.exp(-z*z/2)/(sd*Math.sqrt(2*Math.PI)))}d+="L"+X(130)+","+Yf(0)+"Z";
+  mk(s,"path",{d,fill:"rgba(10,132,255,.14)",stroke:css("--blue")});mk(s,"line",{x1:X(30),x2:X(130),y1:Yf(0),y2:Yf(0),class:"ax"});
+  const lln=100-1.645*sd;
+  mk(s,"line",{x1:X(lln),x2:X(lln),y1:20,y2:Yf(0),stroke:css("--red"),"stroke-dasharray":"4 3"});mk(s,"text",{x:X(lln)-3,y:18,"font-size":11,fill:css("--red"),"text-anchor":"end"},"LLN "+Math.round(lln)+" %");
+  mk(s,"line",{x1:X(80),x2:X(80),y1:30,y2:Yf(0),stroke:css("--orange"),"stroke-width":2});mk(s,"text",{x:X(80)+4,y:56,"font-size":11,fill:css("--orange")},"80 %");
+  [40,60,80,100,120].forEach(p=>mk(s,"text",{x:X(p),y:158,"font-size":10,fill:css("--sub"),"text-anchor":"middle"},p+" %"));
+  $("pzOut").innerHTML=age==="25"?`Geringe Streuung: Die LLN liegt nahe an 80 %. Ein starrer 80-%-Grenzwert passt hier zufällig ungefähr. ${M()}`:`Größere Streuung: Die LLN liegt deutlich unter 80 %. Werte zwischen LLN und 80 % sind für dieses Alter normal, würden mit „80 % vom Soll“ aber als krank gelten. ${M()} Belegt ist: Im Alter kann die LLN unter 70 % des Solls liegen ${C(123)}.`}
+ draw();
+}
+/* Atemschleife */
+const sRcl=sR=>sR<=1.2?["ok","normal"]:sR<=2?["warn","leicht"]:sR<=4?["bad","mittelschwer"]:["bad","schwer"];
+function initBS(){
+ const seg=$("bsPre");const names={K1:"K1 normal",K2:"K2 zentral",K3:"K3 Golfschläger",K4:"K4 V-Form",K5:"K5 s-förmig"};
+ const txt={K1:"Steil und sehr schmal: normale Lungenfunktion.",K2:"Schmal, wenig geöffnet, im Uhrzeigersinn geneigt: Verengung der großen, zentralen Atemwege schon in Ruhe.",K3:"Golfschläger: Erkrankung der kleinen Atemwege, ungleich verteilte Belüftung durch gefangene Luft oder Überblähung.",K4:"Spitzwinklige V-Form: Zwerchfellhochstand (Übergewicht) oder Verschluss peripherer Atemwege am Ende der Ausatmung („Closing“).",K5:"S-förmig durch plötzliche Flussbegrenzung (Plateau): Enge der extrathorakalen Atemwege, z. B. Kehlkopf."};
+ Object.keys(names).forEach(k=>{const b=document.createElement("button");b.textContent=names[k];b.onclick=()=>{[...seg.children].forEach(x=>x.classList.remove("on"));b.classList.add("on");drawLoop($("bsSvg"),LOOP[k]);$("bsSO").textContent="aus";$("bsOut").innerHTML=txt[k]+" "+C("139–140")+" Grau: mehrere Atemzüge, blau: Median ${M()}".replace("${M()}",M())};seg.appendChild(b)});
+ const sl=()=>{[...seg.children].forEach(x=>x.classList.remove("on"));const sR=.6+$("bsS").value/100*3.8;$("bsSO").textContent=fmt(sR,1);drawLoop($("bsSvg"),{sR},{xm:80});const c=sRcl(sR);
+  $("bsOut").innerHTML=`sReff ≈ ${fmt(sR,1)} kPa·s <span class="pill ${c[0]}">${c[1]}</span> ${C(139)}<br><span class="small">Grau: mehrere Atemzüge, blau: Median ${C(138)}. Je flacher die Schleife, desto höher der spezifische Widerstand. Der Regler zeigt eine Obstruktion ohne besondere Form, die Achse bleibt dabei fest bei ±80 mL. ${M()}</span>`};
+ $("bsS").oninput=sl;sl();
+ drawLoop($("bsMeas"),LOOP.K3,{lines:true,tot:true,single:true,title:"sReff und sRtot an einer Schleife"});
+ drawLoop($("bsSect"),{sR:2.2},{sectors:true,single:true,title:"Rechtsdrehung durch Raw und TGV"});
+}
+function initAnim(){
+ const s=$("anSvg");let t=0,run=!matchMedia("(prefers-reduced-motion: reduce)").matches,trail=[],last=0;const VT=.5;
+ $("anPause").textContent=run?"Pause":"Start";
+ $("anPause").onclick=()=>{run=!run;$("anPause").textContent=run?"Pause":"Start";if(run)requestAnimationFrame(loop)};
+ const upd=()=>{const R=$("anR").value/100,V=$("anV").value/10,sR=R*(V+VT/2);$("anRO").textContent=fmt(R,2)+" kPa·s/l";$("anVO").textContent=fmt(V,1)+" L";const c=sRcl(sR),cr=R<=.3?["ok","normal"]:R<=.5?["warn","leicht"]:R<=1?["bad","mittelschwer"]:["bad","schwer"];
+  $("anOut").innerHTML=`Reff <b>${fmt(R,2)}</b> <span class="pill ${cr[0]}">${cr[1]}</span> ${C(143)} → sReff = Reff × (FRC + VT/2) ≈ <b>${fmt(sR,2)} kPa·s</b> <span class="pill ${c[0]}">${c[1]}</span> ${C("139, 142")}<br><span class="small">Formel umgestellt aus Reff = sReff / (FRC + VT/2) ${C(142)}. Atemzugvolumen hier 0,5 L ${M()}. Probiere: Reff normal lassen und nur die FRC erhöhen.</span>`;return sR};
+ $("anR").oninput=()=>{trail=[];upd()};$("anV").oninput=$("anR").oninput;
+ function frame(){
+  const sR=upd();s.innerHTML="";const f=Math.sin(t),vol=(1-Math.cos(t))/2,ins=f>0;
+  mk(s,"rect",{x:4,y:6,width:168,height:212,rx:14,fill:"#f4f8fc",stroke:"#24405f","stroke-width":1.5});
+  mk(s,"text",{x:12,y:22,"font-size":10.5,fill:"#24405f","font-weight":700},"Kabine (Tür zu)");
+  const k=1+.06*vol+.025*(+$("anV").value/10-3),cx=70,cy=150;
+  const lung=(sx)=>`M${cx+sx*8},${cy-62} C${cx+sx*30*k},${cy-70*k} ${cx+sx*56*k},${cy-30*k} ${cx+sx*54*k},${cy+20*k} C${cx+sx*52*k},${cy+48*k} ${cx+sx*22*k},${cy+52*k} ${cx+sx*8},${cy+36*k} Z`;
+  [-1,1].forEach(sx=>mk(s,"path",{d:lung(sx),fill:"rgba(120,180,230,.35)",stroke:"#2b5f8f","stroke-width":1.6}));
+  mk(s,"path",{d:`M${cx},${cy-70} L${cx},${cy-20} M${cx},${cy-20} L${cx-16},${cy} M${cx},${cy-20} L${cx+16},${cy}`,stroke:"#2b5f8f","stroke-width":7,"stroke-linecap":"round",fill:"none"});
+  mk(s,"ellipse",{cx:cx,cy:cy-42,rx:6,ry:9,fill:"rgba(208,52,44,.55)"});mk(s,"text",{x:cx-30,y:cy-40,"font-size":13,"font-weight":800,fill:"#d0342c"},"Raw");
+  mk(s,"text",{x:cx+6,y:cy+22,"font-size":12,"font-weight":800,fill:"#0a64c8"},"TGV");
+  mk(s,"path",{d:`M${cx},${cy-70} L${cx},${cy-92} L${cx+46},${cy-92}`,stroke:"#666","stroke-width":6,fill:"none"});
+  mk(s,"rect",{x:cx+46,y:cy-101,width:22,height:18,rx:3,fill:"#fff",stroke:"#666"});mk(s,"text",{x:cx+57,y:cy-88,"font-size":9,"text-anchor":"middle",fill:"#333"},"V′");
+  mk(s,"line",{x1:cx+28,x2:cx+28,y1:cy-101,y2:cy-83,stroke:"#333","stroke-width":2});mk(s,"text",{x:cx+28,y:cy-104,"font-size":8.5,"text-anchor":"middle",fill:"#333"},"Shutter offen");
+  mk(s,"text",{x:cx+57,y:cy-70,"font-size":9.5,fill:"#24405f","text-anchor":"middle"},ins?"↑ Luft ein":"↓ Luft aus");
+  const dv=sR*1.5*f*10;const ang=Math.max(-60,Math.min(60,dv*2));
+  mk(s,"circle",{cx:146,cy:176,r:15,fill:"#fff",stroke:"#c86400","stroke-width":2});mk(s,"line",{x1:146,y1:176,x2:146+12*Math.sin(ang*Math.PI/180),y2:176-12*Math.cos(ang*Math.PI/180),stroke:"#c86400","stroke-width":2});
+  mk(s,"text",{x:146,y:205,"font-size":9,"text-anchor":"middle",fill:"#333"},"ΔVpleth");
+  mk(s,"text",{x:60,y:212,"font-size":12,"font-weight":700,fill:ins?"#0b3d91":"#7a3cc7","text-anchor":"middle"},ins?"Einatmen":"Ausatmen");
+  const xm=120;const XY=axes(s,{L:196,R:326,T:22,B:218,xmin:-xm,xmax:xm,ymin:-2,ymax:2,xs:xm/2,ys:1,xl:"ΔV [mL]",yl:"V′",neg:true,fs:9.5,title:"Bodyschleife"});
+  const V=(ins?1.55:1.45)*f;trail.push([Math.max(-xm+1,Math.min(xm-1,sR*V*10+(1+sR*1.2)*Math.cos(t))),V]);if(trail.length>110)trail.shift();
+  if(trail.length>3)mk(s,"path",{d:smooth(P(XY,trail)),fill:"none",stroke:GC.curve,"stroke-width":2.2});
+  const q=trail[trail.length-1];mk(s,"circle",{cx:XY.X(q[0]),cy:XY.Y(q[1]),r:4,fill:"#d0342c"});
+  mk(s,"text",{x:8,y:238,"font-size":11,fill:"#24405f"},"Einatmen: Gas in der Lunge dehnt sich, die Kabine merkt es.");
+  mk(s,"text",{x:8,y:254,"font-size":11,fill:"#24405f"},"Ausatmen: Gas wird komprimiert. Registrierung spiegelbildlich.");
+ }
+ function loop(ts){if(!run)return;if(ts-last>33){t+=.06;frame();last=ts}requestAnimationFrame(loop)}
+ frame();if(run)requestAnimationFrame(loop);
+}
+function initSh(){
+ const draw=()=>{const V=$("shV").value/10;$("shVO").textContent=fmt(V)+" L";drawClosure($("shSvg"),V);
+  $("shOut").innerHTML=`${V>3.05?"Mehr Gas in der Lunge: Die Kurve liegt flacher und dreht nach links.":V<2.95?"Weniger Gas: Die Kurve wird steiler.":"Ausgangswert 3,0 L: Kurve auf der gestrichelten Linie."} Je flacher die Verschlussdruckkurve, desto größer das Lungenvolumen ${C(141)}. Drei Verschlussmanöver, Streuung der FRC unter 5 % ${C(141)} ${M()}`};
+ $("shV").oninput=draw;draw();
+}
+/* Volumen-Baukasten */
+function initVB(){
+ const seg=$("vbPre");
+ const show=(v,t)=>{drawVol($("vbSvg"),v);const vc=v.tlc-v.rv,rt=v.rv/v.tlc*100;$("vbOut").innerHTML=`VC = TLC − RV = <b>${Math.round(vc)}</b> · IC = TLC − FRC = <b>${Math.round(v.tlc-v.frc)}</b> · RV/TLC = <b>${Math.round(rt)} %</b> <span class="small">(in % der Soll-TLC)</span>`;$("vbTxt").innerHTML=t+" "+C(145)};
+ Object.keys(VB).forEach(k=>{const b=document.createElement("button");b.textContent=VB[k].n;b.onclick=()=>{[...seg.children].forEach(x=>x.classList.remove("on"));b.classList.add("on");$("vbHyp").value=0;$("vbHypO").textContent="–";show(VB[k],VB[k].t)};seg.appendChild(b)});
+ seg.children[0].classList.add("on");
+ $("vbHyp").oninput=()=>{const h=$("vbHyp").value/100,a=VB.VN,b=VB.VHa;[...seg.children].forEach(x=>x.classList.remove("on"));$("vbHypO").textContent=Math.round(h*100)+" %";
+  show({rv:a.rv+(b.rv-a.rv)*h,frc:a.frc+(b.frc-a.frc)*h,vt:a.vt+(b.vt-a.vt)*h,tlc:a.tlc+(b.tlc-a.tlc)*h},"Übergang von normal zur absoluten Überblähung (VHa). Beobachte, wie die VC schrumpft, obwohl die Lunge wächst. "+M())};
+ show(VB.VN,VB.VN.t);
+}
+/* Transferfaktor */
+const TLP={norm:{n:"Normal",va:100,k:100},emph:{n:"Emphysem",va:85,k:50},fib:{n:"Fibrose",va:70,k:75},an:{n:"Anämie",va:100,k:75}};
+function initTL(){
+ const seg=$("tlPre");const txt={norm:"Normalbefund.",emph:"Austauschfläche und Kapillarbett gehen verloren: KCO und TLCO fallen "+S("19–20")+" "+C(151),fib:"Die Diffusionsstrecke wird länger, die Fläche kleiner "+C(152)+". Zahlen zur Illustration "+M(),an:"Weniger Hb bindet weniger CO, die DLCO ist erniedrigt. Mit dem aktuellen Hb korrigieren "+C("153, 155")};
+ let cur="norm";
+ Object.keys(TLP).forEach(k=>{const b=document.createElement("button");b.textContent=TLP[k].n;b.onclick=()=>{[...seg.children].forEach(x=>x.classList.remove("on"));b.classList.add("on");cur=k;$("tlVA").value=TLP[k].va;$("tlK").value=TLP[k].k;draw()};seg.appendChild(b)});
+ seg.children[0].classList.add("on");
+ $("tlVA").oninput=()=>{cur=null;[...seg.children].forEach(x=>x.classList.remove("on"));draw()};$("tlK").oninput=$("tlVA").oninput;
+ function draw(){const va=+$("tlVA").value,k=+$("tlK").value,t=va*k/100;$("tlVAO").textContent=va+" %";$("tlKO").textContent=k+" %";
+  const s=$("tlSvg");s.innerHTML="";
+  const bar=(y,v,l,c)=>{mk(s,"rect",{x:80,y,width:230,height:24,rx:6,fill:css("--card2")});mk(s,"rect",{x:80,y,width:Math.min(230,v/140*230),height:24,rx:6,fill:c});mk(s,"text",{x:72,y:y+16,"font-size":12,"font-weight":600,fill:css("--txt"),"text-anchor":"end"},l);mk(s,"text",{x:86,y:y+16,"font-size":12,"font-weight":700,fill:"#fff"},Math.round(v)+" %")};
+  bar(10,va,"VA","#5e5ce6");bar(50,k,"KCO","#30b0c7");bar(95,t,"TLCO",t<40?"#ff3b30":t<60?"#ff9500":"#30b158");
+  const gr=t<40?`<span class="pill bad">schwer</span>`:t<60?`<span class="pill warn">mittelschwer</span>`:`<span class="pill ok">≥ 60 %</span> normal oder leicht, das entscheidet die LLN`;
+  $("tlOut").innerHTML=`TLCO ≈ VA × KCO ≈ ${Math.round(t)} % Soll ${gr} ${C(154)} ${M()}${t<50?" · unter 50 %: Wahrscheinlichkeit eines Emphysems steigt "+S(27):""}<br><span class="small">Rechenhilfe: TLCO = KCO × VA. Criée warnt aber, KCO nicht als „auf das Volumen normierte“ DLCO zu verstehen. Die Werte verhalten sich nicht linear zum Gewebeverlust, primär wird die DLCO beurteilt ${C(154)}.</span>${cur?"<br>"+txt[cur]:""}`}
+ draw();
+}
+/* GOLD-Rechner */
+function initGold(){
+ const f=()=>{const p=parseFloat($("gPct").value),z=parseFloat($("gZ").value);let o="";
+  if(p>0){const g=p>=80?1:p>=50?2:p>=30?3:4;const c=p>=60?"leicht":p>=40?"mittelschwer":"schwer";o+=`GOLD <b>${g}</b> ${S(26)} · nach % Soll (Criée): <b>${c}</b> ${C(131)}`}
+  if(!isNaN(z)){const c=z>=-1.645?"nicht pathologisch":z>=-2.5?"leicht":z>=-4?"mittelschwer":"schwer";o+=`<br>nach z-Score (Criée): <b>${c}</b> ${C(131)}`}
+  o+=`<br><span class="small">Voraussetzung: FEV1/FVC &lt; LLN. GOLD gilt für FEV1 nach Bronchodilatation ${S(27)}.</span>`;$("gOut").innerHTML=o};
+ $("gPct").oninput=f;$("gZ").oninput=f;f();
+}
+/* BD */
+function initBD(){
+ const f=()=>{const a=parseFloat($("bdPre").value),b=parseFloat($("bdPost").value),s=parseFloat($("bdSoll").value);
+  if(!(a>0&&b>0&&s>0)){$("bdOut").textContent="Bitte drei positive Werte eingeben.";return}
+  const d=(b-a)*1000,pa=(b-a)/a*100,ps=(b-a)/s*100,k1=ps>=10,k2=d>=200&&pa>=12;
+  $("bdOut").innerHTML=`Anstieg: <b>${Math.round(d)} ml</b> · <b>${fmt(pa)} %</b> vom Ausgangswert · <b>${fmt(ps)} %</b> vom Soll<br>COPD-Kriterium (≥ 10 % Soll): <span class="pill ${k1?"warn":"ok"}">${k1?"positiv":"negativ"}</span> ${S(19)}<br>Asthma-Kriterium (≥ 200 ml und ≥ 12 %): <span class="pill ${k2?"warn":"ok"}">${k2?"erfüllt":"nicht erfüllt"}</span> ${S(19)}<br><span class="small">Normalisiert sich die Obstruktion im Test komplett, ist ein Asthma gesichert. Ein negativer Test schließt ein Asthma nicht aus ${C("167–168")}.</span>`};
+ ["bdPre","bdPost","bdSoll"].forEach(i=>$(i).oninput=f);f();
+}
+/* Bäume */
+const TREE_S={q:"FEV1/FVC &lt; LLN?",y:{q:"FVC &lt; LLN?",y:{q:"TLC &lt; LLN?",y:{r:"Gemischte Störung (Obstruktion und Restriktion)"},n:{r:"Obstruktion (TLC normal)"}},n:{r:"Obstruktion"}},
+ n:{q:"FVC &lt; LLN?",y:{q:"TLC &lt; LLN?",y:{r:"Restriktion"},n:{r:"„Unspezifisches Muster“ (NSP)"}},n:{r:"Spirometrie normal"}}};
+const TREE_V={q:"TLC &lt; LLN?",y:{q:"Restriktion. RV/TLC &gt; ULN?",y:{q:"FEV1/FVC &lt; LLN?",y:{r:"Obstruktiv-restriktive Einschränkung"},n:{r:"Komplexe Restriktion: FVC unverhältnismäßig klein, häufig Adipositas oder neuromuskuläre Erkrankung"}},n:{r:"Einfache Restriktion"}},
+ n:{q:"TLC &gt; ULN?",y:{q:"Mögliche Überblähung. RV/TLC &gt; ULN?",y:{r:"Überblähung. Sind RV, FRC und TLC erhöht: Verlust der Rückstellkraft wie beim Emphysem wahrscheinlich"},n:{r:"Große Lunge"}},n:{q:"RV/TLC &gt; ULN?",y:{r:"Überblähung bei normaler TLC: typisch für chronische Bronchitis oder Asthma"},n:{r:"Normales Lungenvolumen"}}}};
+const TREE_C={q:"Basisdiagnostik (Spirometrie, Bodyplethysmografie, Transferfaktor) gemacht. FEV1/FVC &lt; LLN?",
+ y:{q:"Bronchodilatationstest. Danach weiter FEV1/FVC &lt; LLN?",y:{q:"Nicht vollständig reversible Obstruktion. Differenzialdiagnosen ausgeschlossen?",y:{r:"COPD. Weiter: Umfelddiagnostik (Bildgebung, Eosinophile, FeNO, A1AT), Komorbiditäten"},n:{r:"Weitere Diagnostik"}},n:{q:"Erweiterte Kriterien pathologisch? (RV/TLC &gt; ULN oder „RV/ &gt; ULN“ [im Original unvollständig], und TLCO/VA &lt; LLN)",y:{q:"Differenzialdiagnosen ausgeschlossen?",y:{r:"COPD"},n:{r:"Weitere Diagnostik"}},n:{q:"Alternatives Verfahren pathologisch (z. B. Oszillometrie, CT)?",y:{r:"Ggf. Frühform der COPD"},n:{r:"Alternative Diagnose, COPD unwahrscheinlich"}}}},
+ n:{q:"Erweiterte Kriterien pathologisch? (RV/TLC &gt; ULN oder „RV/ &gt; ULN“ [im Original unvollständig], und TLCO/VA &lt; LLN)",y:{q:"Differenzialdiagnosen ausgeschlossen?",y:{r:"COPD"},n:{r:"Weitere Diagnostik"}},n:{q:"Alternatives Verfahren pathologisch (z. B. Oszillometrie, CT)?",y:{r:"Ggf. Frühform der COPD"},n:{r:"Alternative Diagnose, COPD unwahrscheinlich"}}}};
+function tree(id,root){
+ const box=$(id),path=[];
+ const render=()=>{let n=root;path.forEach(a=>n=n[a]);
+  const hist=path.length?`<p class="small">${path.map((a,i)=>{let m=root;path.slice(0,i).forEach(b=>m=m[b]);return m.q+" <b>"+(a==="y"?"ja":"nein")+"</b>"}).join(" → ")}</p>`:"";
+  box.innerHTML=hist+(n.r?`<p><span class="pill ok">Ergebnis</span> ${n.r}</p>`:`<p style="font-weight:600">${n.q}</p><div class="btnrow"><button class="b blue" data-a="y">Ja</button><button class="b" data-a="n">Nein</button></div>`)+(path.length?`<button class="b" data-a="back">Neu starten</button>`:"");
+  box.querySelectorAll("button").forEach(b=>b.onclick=()=>{const a=b.dataset.a;if(a==="back")path.length=0;else path.push(a);render()})};
+ render();
+}
+function initGl(){const L=$("glL");const f=()=>{const q=$("glQ").value.toLowerCase();L.innerHTML=GL.filter(g=>!q||(g[0]+" "+g[1]).toLowerCase().includes(q)).map(g=>`<dt>${g[0]}</dt><dd>${g[1]} ${g[2]}</dd>`).join("")||"<dd>Kein Eintrag gefunden.</dd>"};$("glQ").oninput=f;f()}
+
+/* Abkürzungen */
+const ABK=GL.filter(g=>g[0].length>1);
+const ABRE=new RegExp("(^|[^A-Za-z0-9])("+ABK.map(g=>g[0].replace(/[.\-]/g,"\\$&")).sort((a,b)=>b.length-a.length).join("|")+")(?![A-Za-z0-9])");
+function decorate(root){const seen=new Set();const walk=n=>{
+ if(n.nodeType===3){const m=n.nodeValue.match(ABRE);if(m&&!seen.has(m[2])){seen.add(m[2]);const after=n.splitText(m.index+m[1].length);after.nodeValue=after.nodeValue.slice(m[2].length);const b=document.createElement("button");b.className="ab";b.textContent=m[2];b.dataset.k=m[2];n.parentNode.insertBefore(b,after);walk(after)}return}
+ if(n.nodeType===1&&!/^(BUTTON|svg|SVG|text|H1|H2|SCRIPT|INPUT|TEXTAREA|OUTPUT|LABEL|TH|DT)$/.test(n.nodeName)&&!n.classList.contains("src"))[...n.childNodes].forEach(walk)};walk(root)}
+document.addEventListener("click",e=>{const b=e.target.closest(".ab"),pop=$("pop");
+ if(b){const g=GL.find(x=>x[0]===b.dataset.k);if(g){pop.innerHTML=`<b>${g[0]}</b>: ${g[1]} ${g[2]}<div class="btnrow"><button class="b blue" id="popGo">Im Glossar</button><button class="b" id="popX">Schließen</button></div>`;pop.classList.add("on");
+  $("popGo").onclick=()=>{pop.classList.remove("on");go(SL.findIndex(s=>s.title==="Glossar"));$("glQ").value=g[0];$("glQ").dispatchEvent(new Event("input"))};$("popX").onclick=()=>pop.classList.remove("on")}e.stopPropagation();return}
+ if(!e.target.closest("#pop"))pop.classList.remove("on")});
+
+/* Deck */
+const deck=$("deck");
+SL.forEach(s=>{const d=document.createElement("section");d.className="slide";d.innerHTML=`<div class="inner">${s.html}</div>`;deck.appendChild(d)});
+SL.forEach(s=>{if(s.init)try{s.init()}catch(e){console.error(e)}});
+[...deck.children].forEach(d=>decorate(d.querySelector(".inner")));
+let idx=0;
+function go(i){idx=Math.max(0,Math.min(SL.length-1,i));deck.scrollTo({left:idx*deck.clientWidth,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});upd()}
+function upd(){$("chap").textContent=SL[idx].ch;$("progbar").style.width=((idx+1)/SL.length*100)+"%";$("prev").disabled=idx===0;$("next").textContent=idx===SL.length-1?"Ende":"Weiter";try{localStorage.setItem("lufu2_pos",idx)}catch(e){}}
+let stt;deck.addEventListener("scroll",()=>{clearTimeout(stt);stt=setTimeout(()=>{const n=Math.round(deck.scrollLeft/deck.clientWidth);if(n!==idx){idx=n;upd();stopSpeak()}},80)},{passive:true});
+$("prev").onclick=()=>go(idx-1);$("next").onclick=()=>go(idx+1);
+addEventListener("resize",()=>deck.scrollTo({left:idx*deck.clientWidth}));
+addEventListener("keydown",e=>{if(e.target.matches("input,textarea"))return;if(e.key==="ArrowRight")go(idx+1);if(e.key==="ArrowLeft")go(idx-1)});
+const toc=$("toc");let lastCh="";SL.forEach((s,i)=>{const a=document.createElement("a");a.href="#";a.innerHTML=(s.ch!==lastCh?`<span class="tag">${s.ch}</span><br>`:"")+s.title;lastCh=s.ch;a.onclick=e=>{e.preventDefault();$("tocSheet").classList.remove("on");go(i)};toc.appendChild(a)});
+$("btnToc").onclick=()=>$("tocSheet").classList.add("on");
+$("tocSheet").onclick=e=>{if(e.target.id==="tocSheet")e.currentTarget.classList.remove("on")};
+$("btnGlos").onclick=()=>go(SL.findIndex(s=>s.title==="Glossar"));
+let speaking=false;
+function stopSpeak(){if("speechSynthesis" in window)speechSynthesis.cancel();speaking=false;$("btnSpeak").textContent="🔊"}
+$("btnSpeak").onclick=()=>{if(!("speechSynthesis" in window))return;if(speaking){stopSpeak();return}
+ const el=deck.children[idx].cloneNode(true);el.querySelectorAll(".src,.hid,svg,button,input,textarea").forEach(n=>n.remove());
+ const u=new SpeechSynthesisUtterance(el.innerText.replace(/\s+/g," ").slice(0,6000));u.lang="de-DE";u.rate=1.02;u.onend=stopSpeak;speechSynthesis.speak(u);speaking=true;$("btnSpeak").textContent="■"};
+let p0=0;try{p0=+localStorage.getItem("lufu2_pos")||0}catch(e){}
+requestAnimationFrame(()=>{idx=Math.min(p0,SL.length-1);deck.scrollTo({left:idx*deck.clientWidth});upd()});
+</script><script>if('serviceWorker' in navigator){addEventListener('load',()=>{try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}})}</script>
+</body>
+</html>
